@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        padding: 2rem;
+      }
+
+      .auth-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.4;
+        animation: blob 7s infinite;
+      }
+
+      .blob-1 {
+        width: 400px;
+        height: 400px;
+        background: #6366f1;
+        top: -100px;
+        left: -100px;
+      }
+
+      .blob-2 {
+        width: 500px;
+        height: 500px;
+        background: #ec4899;
+        bottom: -150px;
+        right: -100px;
+        animation-delay: -2s;
+      }
+
+      .blob-3 {
+        width: 300px;
+        height: 300px;
+        background: #14b8a6;
+        top: 50%;
+        left: 50%;
+        animation-delay: -4s;
+      }
+
+      @keyframes blob {
+        0%,
+        100% {
+          transform: translate(0px, 0px) scale(1);
+        }
+        33% {
+          transform: translate(30px, -50px) scale(1.1);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.9);
+        }
+      }
+
+      .auth-container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 480px;
+      }
+
+      .auth-card {
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        animation: slide-up 0.8s ease-out;
+      }
+
+      @keyframes slide-up {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .auth-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+      }
+
+      .auth-logo {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .auth-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 0.5rem;
+      }
+
+      .auth-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+      }
+
+      .auth-form {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.25rem;
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        color: white;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #6366f1;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+      }
+
+      .form-input:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        font-size: 1.2rem;
+        padding: 0;
+      }
+
+      .password-toggle:hover {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Modal styles */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-card {
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        animation: slide-up 0.4s ease-out;
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .modal-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin: 0 auto 1rem;
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.5rem;
+      }
+
+      .modal-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      /* Code input styles */
+      .code-inputs {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .code-input {
+        width: 48px;
+        height: 56px;
+        text-align: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .code-input:focus {
+        outline: none;
+        border-color: #6366f1;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+      }
+
+      .code-input.error {
+        border-color: #ef4444;
+        animation: shake 0.5s ease-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .code-timer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .code-timer span {
+        color: #6366f1;
+        font-weight: 600;
+      }
+
+      .resend-link {
+        color: #6366f1;
+        font-size: 0.9rem;
+        text-decoration: none;
+        cursor: pointer;
+        opacity: 0.5;
+        pointer-events: none;
+        transition: all 0.3s ease;
+      }
+
+      .resend-link.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .resend-link.active:hover {
+        text-decoration: underline;
+      }
+
+      /* Password strength */
+      .password-strength {
+        margin-top: 0.75rem;
+      }
+
+      .strength-bar {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      .strength-fill {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s ease;
+        border-radius: 2px;
+      }
+
+      .strength-weak {
+        background: #ef4444;
+        width: 33%;
+      }
+      .strength-medium {
+        background: #f59e0b;
+        width: 66%;
+      }
+      .strength-strong {
+        background: #10b981;
+        width: 100%;
+      }
+
+      .strength-text {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-align: right;
+      }
+
+      /* Success animation */
+      .success-checkmark {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        animation: scaleIn 0.5s ease-out;
+      }
+
+      @keyframes scaleIn {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .remember-forgot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      .remember-me input {
+        width: 18px;
+        height: 18px;
+        accent-color: #6366f1;
+      }
+
+      .forgot-password {
+        color: #6366f1;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .forgot-password:hover {
+        color: #818cf8;
+        text-decoration: underline;
+      }
+
+      .btn-auth {
+        width: 100%;
+        padding: 1.1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-auth::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .btn-auth:hover::before {
+        left: 100%;
+      }
+
+      .btn-auth:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 1.5rem 0;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .divider span {
+        padding: 0 1rem;
+      }
+
+      .social-auth {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 0.9rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .social-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .auth-footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+      }
+
+      .auth-footer a {
+        color: #6366f1;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .auth-footer a:hover {
+        color: #818cf8;
+        text-decoration: underline;
+      }
+
+      .back-link {
+        position: absolute;
+        top: 2rem;
+        left: 2rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .back-link:hover {
+        color: white;
+      }
+
+      .alert {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        animation: slide-up 0.3s ease-out;
+      }
+
+      .alert-success {
+        background: rgba(16, 185, 129, 0.2);
+        border: 1px solid #10b981;
+        color: #10b981;
+      }
+
+      .alert-danger {
+        background: rgba(239, 68, 68, 0.2);
+        border: 1px solid #ef4444;
+        color: #ef4444;
+      }
+
+      /* ========== MOBILE RESPONSIVE ========== */
+      @media (max-width: 768px) {
+        .auth-page {
+          padding: 1rem;
+          align-items: flex-start;
+          padding-top: 5rem;
+        }
+
+        .blob {
+          filter: blur(60px);
+        }
+
+        .blob-1 {
+          width: 200px;
+          height: 200px;
+          top: -50px;
+          left: -50px;
+        }
+
+        .blob-2 {
+          width: 250px;
+          height: 250px;
+          bottom: -50px;
+          right: -50px;
+        }
+
+        .blob-3 {
+          width: 150px;
+          height: 150px;
+        }
+
+        .auth-container {
+          max-width: 100%;
+        }
+
+        .auth-card {
+          padding: 2rem 1.5rem;
+          border-radius: 20px;
+        }
+
+        .auth-logo {
+          width: 60px;
+          height: 60px;
+          font-size: 1.75rem;
+          border-radius: 16px;
+          margin-bottom: 1rem;
+        }
+
+        .auth-title {
+          font-size: 1.75rem;
+        }
+
+        .auth-subtitle {
+          font-size: 0.95rem;
+        }
+
+        .auth-header {
+          margin-bottom: 1.5rem;
+        }
+
+        .auth-form {
+          margin-bottom: 1rem;
+        }
+
+        .form-group {
+          margin-bottom: 1rem;
+        }
+
+        .form-group label {
+          font-size: 0.85rem;
+        }
+
+        .form-input {
+          padding: 0.9rem 1rem;
+          font-size: 0.95rem;
+        }
+
+        .remember-forgot {
+          flex-direction: column;
+          gap: 0.75rem;
+          align-items: flex-start;
+          margin-bottom: 1.25rem;
+        }
+
+        .remember-me {
+          font-size: 0.85rem;
+        }
+
+        .remember-me input {
+          width: 16px;
+          height: 16px;
+        }
+
+        .forgot-password {
+          font-size: 0.85rem;
+        }
+
+        .btn-auth {
+          padding: 0.95rem;
+          font-size: 1rem;
+        }
+
+        .divider {
+          margin: 1.25rem 0;
+        }
+
+        .social-auth {
+          gap: 0.75rem;
+          margin-bottom: 1.25rem;
+        }
+
+        .social-btn {
+          padding: 0.8rem;
+          font-size: 1.1rem;
+        }
+
+        .auth-footer {
+          font-size: 0.9rem;
+        }
+
+        .back-link {
+          top: 1rem;
+          left: 1rem;
+          font-size: 0.85rem;
+        }
+
+        .alert {
+          padding: 0.85rem;
+          font-size: 0.9rem;
+          margin-bottom: 1rem;
+        }
+
+        .password-toggle {
+          right: 0.75rem;
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .auth-page {
+          padding-top: 4rem;
+        }
+
+        .auth-card {
+          padding: 1.5rem 1.25rem;
+          border-radius: 16px;
+        }
+
+        .auth-logo {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+          border-radius: 12px;
+        }
+
+        .auth-title {
+          font-size: 1.5rem;
+        }
+
+        .auth-subtitle {
+          font-size: 0.9rem;
+        }
+
+        .form-input {
+          padding: 0.85rem 0.9rem;
+          font-size: 0.9rem;
+          border-radius: 10px;
+        }
+
+        .btn-auth {
+          padding: 0.9rem;
+          font-size: 0.95rem;
+          border-radius: 10px;
+        }
+
+        .social-auth {
+          flex-direction: column;
+        }
+
+        .social-btn {
+          width: 100%;
+        }
+
+        .back-link span {
+          display: none;
+        }
+
+        .back-link::before {
+          content: "←";
+          margin-right: 0.25rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .auth-page {
+          padding: 1rem;
+          padding-top: 3.5rem;
+        }
+
+        .auth-card {
+          padding: 1.25rem 1rem;
+          border-radius: 14px;
+        }
+
+        .auth-logo {
+          width: 45px;
+          height: 45px;
+          font-size: 1.25rem;
+        }
+
+        .auth-title {
+          font-size: 1.35rem;
+        }
+
+        .auth-subtitle {
+          font-size: 0.85rem;
+        }
+
+        .form-group {
+          margin-bottom: 0.85rem;
+        }
+
+        .form-group label {
+          font-size: 0.8rem;
+        }
+
+        .form-input {
+          padding: 0.75rem 0.85rem;
+          font-size: 0.85rem;
+        }
+
+        .btn-auth {
+          padding: 0.85rem;
+          font-size: 0.9rem;
+        }
+
+        .divider {
+          margin: 1rem 0;
+          font-size: 0.8rem;
+        }
+
+        .auth-footer {
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">
+      <span>←</span> Retour à l'accueil
+    </a>
+
+    <div class="auth-page">
+      <div class="auth-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo">📚</div>
+            <h1 class="auth-title">Bon Retour!</h1>
+            <p class="auth-subtitle">Connectez-vous à votre compte</p>
+          </div>
+
+          <div id="message"></div>
+
+          <form id="loginForm" class="auth-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                placeholder="votre@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="motDePasse">Mot de passe</label>
+              <input
+                type="password"
+                id="motDePasse"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="remember-forgot">
+              <label class="remember-me">
+                <input type="checkbox" id="remember" />
+                <span>Se souvenir de moi</span>
+              </label>
+              <a href="#" class="forgot-password">Mot de passe oublié?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-auth">
+              Se connecter
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <p>Pas encore de compte ? <a href="register.html">S'inscrire</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mot de passe oublié - Step 1: Email -->
+    <div id="resetEmailModal" class="modal-overlay">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+        <div class="modal-header">
+          <div class="modal-icon">🔐</div>
+          <h2 class="modal-title">Mot de passe oublié</h2>
+          <p class="modal-subtitle">
+            Entrez votre adresse email et nous vous enverrons un code de
+            réinitialisation.
+          </p>
+        </div>
+        <div id="resetEmailMessage"></div>
+        <form id="resetEmailForm">
+          <div class="form-group">
+            <label for="resetEmail">Email</label>
+            <input
+              type="email"
+              id="resetEmail"
+              class="form-input"
+              placeholder="votre@email.com"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-auth">
+            Envoyer le code
+          </button>
+        </form>
+        <div class="auth-footer" style="margin-top: 1.5rem">
+          <p>
+            <a
+              href="#"
+              onclick="
+                closeAllModals();
+                return false;
+              "
+              >← Retour à la connexion</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mot de passe oublié - Step 2: Code de vérification -->
+    <div id="resetCodeModal" class="modal-overlay">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+        <div class="modal-header">
+          <div class="modal-icon">📧</div>
+          <h2 class="modal-title">Vérification</h2>
+          <p class="modal-subtitle">
+            Entrez le code à 6 chiffres envoyé à<br />
+            <strong id="codeSentTo"></strong>
+          </p>
+        </div>
+        <div id="resetCodeMessage"></div>
+        <form id="resetCodeForm">
+          <div class="code-inputs">
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="0"
+            />
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="1"
+            />
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="2"
+            />
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="3"
+            />
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="4"
+            />
+            <input
+              type="text"
+              class="code-input"
+              maxlength="1"
+              data-index="5"
+            />
+          </div>
+          <div class="code-timer">
+            Le code expire dans <span id="codeTimer">15:00</span>
+            <a
+              href="#"
+              id="resendCodeLink"
+              class="resend-link"
+              onclick="
+                resendCode();
+                return false;
+              "
+            >
+              Renvoyer le code
+            </a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-auth">
+            Vérifier le code
+          </button>
+        </form>
+        <div class="auth-footer" style="margin-top: 1.5rem">
+          <p>
+            <a
+              href="#"
+              onclick="
+                showModal('resetEmailModal');
+                return false;
+              "
+              >← Changer d'email</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mot de passe oublié - Step 3: Nouveau mot de passe -->
+    <div id="resetPasswordModal" class="modal-overlay">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+        <div class="modal-header">
+          <div class="modal-icon">🔒</div>
+          <h2 class="modal-title">Nouveau mot de passe</h2>
+          <p class="modal-subtitle">Entrez votre nouveau mot de passe.</p>
+        </div>
+        <div id="resetPasswordMessage"></div>
+        <form id="resetPasswordForm">
+          <div class="form-group">
+            <label for="newMotDePasse">Nouveau mot de passe</label>
+            <input
+              type="password"
+              id="newMotDePasse"
+              class="form-input"
+              placeholder="••••••••"
+              required
+            />
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-text" id="strengthText"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirmMotDePasse">Confirmer le mot de passe</label>
+            <input
+              type="password"
+              id="confirmMotDePasse"
+              class="form-input"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-auth">
+            Réinitialiser le mot de passe
+          </button>
+        </form>
+        <div class="auth-footer" style="margin-top: 1.5rem">
+          <p>
+            <a
+              href="#"
+              onclick="
+                showModal('resetCodeModal');
+                return false;
+              "
+              >← Retour à la vérification</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Mot de passe oublié - Step 4: Succès -->
+    <div id="resetSuccessModal" class="modal-overlay">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeAllModals()">×</button>
+        <div class="modal-header">
+          <div class="success-checkmark">✅</div>
+          <h2 class="modal-title">Mot de passe réinitialisé!</h2>
+          <p class="modal-subtitle">
+            Votre mot de passe a été modifié avec succès.<br />
+            Vous pouvez maintenant vous connecter avec votre nouveau mot de
+            passe.
+          </p>
+        </div>
+        <button
+          onclick="
+            closeAllModals();
+            showLoginForm();
+          "
+          class="btn btn-primary btn-auth"
+        >
+          Se connecter
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Variables globales pour le reset de mot de passe
+      let resetEmail = "";
+      let resetCode = "";
+      let timerInterval = null;
+      let timeRemaining = 15 * 60; // 15 minutes en secondes
+
+      // Password visibility toggle
+      const passwordInput = document.getElementById("motDePasse");
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "password-toggle";
+      toggleBtn.innerHTML = "👁️";
+      toggleBtn.addEventListener("click", function () {
+        const type =
+          passwordInput.getAttribute("type") === "password"
+            ? "text"
+            : "password";
+        passwordInput.setAttribute("type", type);
+        this.innerHTML = type === "password" ? "👁️" : "🙈";
+      });
+      passwordInput.parentElement.appendChild(toggleBtn);
+
+      // ========== FONCTIONS DE MODAL ==========
+      function showModal(modalId) {
+        document.querySelectorAll(".modal-overlay").forEach((modal) => {
+          modal.classList.remove("active");
+        });
+        document.getElementById(modalId).classList.add("active");
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll(".modal-overlay").forEach((modal) => {
+          modal.classList.remove("active");
+        });
+        stopTimer();
+        resetResetForms();
+      }
+
+      function resetResetForms() {
+        // Reset email form
+        document.getElementById("resetEmailForm").reset();
+
+        // Reset code form
+        document.getElementById("resetCodeForm").reset();
+        document.querySelectorAll(".code-input").forEach((input) => {
+          input.value = "";
+          input.classList.remove("error");
+        });
+
+        // Reset password form
+        document.getElementById("resetPasswordForm").reset();
+        document.getElementById("strengthFill").className = "strength-fill";
+        document.getElementById("strengthFill").style.width = "0%";
+        document.getElementById("strengthText").textContent = "";
+
+        // Clear messages
+        document.getElementById("resetEmailMessage").innerHTML = "";
+        document.getElementById("resetCodeMessage").innerHTML = "";
+        document.getElementById("resetPasswordMessage").innerHTML = "";
+      }
+
+      function showLoginForm() {
+        document.getElementById("loginForm").style.display = "block";
+      }
+
+      // ========== GESTION DU LIEN "MOT DE PASSE OUBLIÉ" ==========
+      document
+        .querySelector(".forgot-password")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          showModal("resetEmailModal");
+        });
+
+      // ========== FORMULAIRE: DEMANDE DE RESET (EMAIL) ==========
+      document
+        .getElementById("resetEmailForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("resetEmail").value;
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Envoi...";
+          submitBtn.disabled = true;
+
+          try {
+            const response = await fetch(
+              "http://localhost:3000/api/auth/mot-de-passe-oublie",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email }),
+              },
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+              resetEmail = email;
+              document.getElementById("codeSentTo").textContent = email;
+              startTimer();
+              showModal("resetCodeModal");
+
+              // Focus premier input du code
+              setTimeout(() => {
+                document.querySelector(".code-input").focus();
+              }, 300);
+            } else {
+              showModalMessage(
+                "resetEmailForm",
+                "❌ " + (data.message || "Erreur lors de l'envoi"),
+                "danger",
+              );
+            }
+          } catch (error) {
+            console.error("Erreur:", error);
+            showModalMessage(
+              "resetEmailForm",
+              "❌ Erreur de connexion au serveur",
+              "danger",
+            );
+          }
+
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        });
+
+      // ========== GESTION DES INPUTS DE CODE ==========
+      document
+        .querySelectorAll(".code-input")
+        .forEach((input, index, inputs) => {
+          input.addEventListener("input", function () {
+            this.value = this.value.toUpperCase();
+            this.classList.remove("error");
+
+            if (this.value.length === 1 && index < inputs.length - 1) {
+              inputs[index + 1].focus();
+            }
+
+            // Vérifier si tous les champs sont remplis
+            const code = Array.from(inputs)
+              .map((i) => i.value)
+              .join("");
+            if (code.length === 6) {
+              resetCode = code;
+            }
+          });
+
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Backspace" && !this.value && index > 0) {
+              inputs[index - 1].focus();
+            }
+
+            // Allow only numbers and letters
+            if (!/[A-Za-z0-9]/.test(e.key) && e.key.length === 1) {
+              e.preventDefault();
+            }
+          });
+
+          input.addEventListener("paste", function (e) {
+            e.preventDefault();
+            const paste = e.clipboardData
+              .getData("text")
+              .toUpperCase()
+              .slice(0, 6);
+            const inputs = document.querySelectorAll(".code-input");
+
+            paste.split("").forEach((char, i) => {
+              if (inputs[i]) {
+                inputs[i].value = char;
+              }
+            });
+
+            // Focus last filled input
+            const lastIndex = Math.min(paste.length, inputs.length) - 1;
+            if (lastIndex >= 0) {
+              inputs[lastIndex].focus();
+            }
+          });
+        });
+
+      // ========== FORMULAIRE: VÉRIFICATION DU CODE ==========
+      document
+        .getElementById("resetCodeForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const code = Array.from(document.querySelectorAll(".code-input"))
+            .map((i) => i.value)
+            .join("");
+
+          if (code.length !== 6) {
+            document.querySelectorAll(".code-input").forEach((input) => {
+              input.classList.add("error");
+            });
+            return;
+          }
+
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Vérification...";
+          submitBtn.disabled = true;
+
+          try {
+            const response = await fetch(
+              "http://localhost:3000/api/auth/verifier-code",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email: resetEmail, code }),
+              },
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+              stopTimer();
+              showModal("resetPasswordModal");
+            } else {
+              showModalMessage(
+                "resetCodeModal",
+                "❌ " + (data.message || "Code invalide"),
+                "danger",
+              );
+              document.querySelectorAll(".code-input").forEach((input) => {
+                input.classList.add("error");
+                input.value = "";
+              });
+              document.querySelector(".code-input").focus();
+            }
+          } catch (error) {
+            console.error("Erreur:", error);
+            showModalMessage(
+              "resetCodeModal",
+              "❌ Erreur de connexion au serveur",
+              "danger",
+            );
+          }
+
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        });
+
+      // ========== FONCTION: RENOVOYER LE CODE ==========
+      async function resendCode() {
+        const submitBtn = document.querySelector(
+          "#resetCodeForm button[type='submit']",
+        );
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = "Envoi...";
+        submitBtn.disabled = true;
+
+        try {
+          const response = await fetch(
+            "http://localhost:3000/api/auth/mot-de-passe-oublie",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ email: resetEmail }),
+            },
+          );
+
+          const data = await response.json();
+
+          if (response.ok) {
+            // Reset inputs
+            document.querySelectorAll(".code-input").forEach((input) => {
+              input.value = "";
+              input.classList.remove("error");
+            });
+
+            // Restart timer
+            timeRemaining = 15 * 60;
+            startTimer();
+
+            // Focus first input
+            document.querySelector(".code-input").focus();
+
+            showModalMessage(
+              "resetCodeModal",
+              "✅ Nouveau code envoyé!",
+              "success",
+            );
+          } else {
+            showModalMessage(
+              "resetCodeModal",
+              "❌ " + (data.message || "Erreur lors de l'envoi"),
+              "danger",
+            );
+          }
+        } catch (error) {
+          console.error("Erreur:", error);
+          showModalMessage(
+            "resetCodeModal",
+            "❌ Erreur de connexion au serveur",
+            "danger",
+          );
+        }
+
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+
+      // ========== MINUTEUR ==========
+      function startTimer() {
+        stopTimer();
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+          timeRemaining--;
+          updateTimerDisplay();
+
+          if (timeRemaining <= 0) {
+            stopTimer();
+            document.getElementById("resendCodeLink").classList.add("active");
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerDisplay() {
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        document.getElementById("codeTimer").textContent =
+          `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+      }
+
+      // ========== VÉRIFICATION FORCE MOT DE PASSE ==========
+      document
+        .getElementById("newMotDePasse")
+        .addEventListener("input", function () {
+          const password = this.value;
+          const strengthFill = document.getElementById("strengthFill");
+          const strengthText = document.getElementById("strengthText");
+
+          let strength = 0;
+
+          // Longueur
+          if (password.length >= 8) strength++;
+          else if (password.length >= 6) strength += 0.5;
+
+          // Lettres majuscules
+          if (/[A-Z]/.test(password)) strength++;
+
+          // Lettres minuscules
+          if (/[a-z]/.test(password)) strength++;
+
+          // Chiffres
+          if (/[0-9]/.test(password)) strength++;
+
+          // Caractères spéciaux
+          if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+          // Calculer le pourcentage
+          const percentage = Math.min((strength / 5) * 100, 100);
+
+          // Appliquer les classes
+          strengthFill.style.width = percentage + "%";
+          strengthFill.className = "strength-fill";
+
+          if (strength <= 2) {
+            strengthFill.classList.add("strength-weak");
+            strengthText.textContent = "Faible";
+            strengthText.style.color = "#ef4444";
+          } else if (strength <= 3.5) {
+            strengthFill.classList.add("strength-medium");
+            strengthText.textContent = "Moyen";
+            strengthText.style.color = "#f59e0b";
+          } else {
+            strengthFill.classList.add("strength-strong");
+            strengthText.textContent = "Fort";
+            strengthText.style.color = "#10b981";
+          }
+        });
+
+      // ========== FORMULAIRE: NOUVEAU MOT DE PASSE ==========
+      document
+        .getElementById("resetPasswordForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const newPassword = document.getElementById("newMotDePasse").value;
+          const confirmPassword =
+            document.getElementById("confirmMotDePasse").value;
+          const code = Array.from(document.querySelectorAll(".code-input"))
+            .map((i) => i.value)
+            .join("");
+
+          // Validation
+          if (newPassword.length < 6) {
+            showModalMessage(
+              "resetPasswordForm",
+              "❌ Le mot de passe doit contenir au moins 6 caractères",
+              "danger",
+            );
+            return;
+          }
+
+          if (newPassword !== confirmPassword) {
+            showModalMessage(
+              "resetPasswordForm",
+              "❌ Les mots de passe ne correspondent pas",
+              "danger",
+            );
+            return;
+          }
+
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Réinitialisation...";
+          submitBtn.disabled = true;
+
+          try {
+            const response = await fetch(
+              "http://localhost:3000/api/auth/reinitialiser-mot-de-passe",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  email: resetEmail,
+                  code,
+                  nouveauMotDePasse: newPassword,
+                }),
+              },
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+              showModal("resetSuccessModal");
+            } else {
+              showModalMessage(
+                "resetPasswordForm",
+                "❌ " + (data.message || "Erreur lors de la réinitialisation"),
+                "danger",
+              );
+            }
+          } catch (error) {
+            console.error("Erreur:", error);
+            showModalMessage(
+              "resetPasswordForm",
+              "❌ Erreur de connexion au serveur",
+              "danger",
+            );
+          }
+
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        });
+
+      // ========== FONCTION UTILITAIRE: AFFICHER MESSAGE ==========
+      function showModalMessage(formId, message, type) {
+        let messageDiv;
+
+        if (formId === "resetEmailForm") {
+          // Use existing container outside the form
+          messageDiv = document.getElementById("resetEmailMessage");
+          messageDiv.innerHTML = `<div class="alert alert-${type}" style="margin-bottom: 1rem;">${message}</div>`;
+        } else if (formId === "resetCodeForm") {
+          messageDiv = document.getElementById("resetCodeMessage");
+          messageDiv.innerHTML = `<div class="alert alert-${type}" style="margin-bottom: 1rem;">${message}</div>`;
+        } else if (formId === "resetPasswordForm") {
+          messageDiv = document.getElementById("resetPasswordMessage");
+          messageDiv.innerHTML = `<div class="alert alert-${type}" style="margin-bottom: 1rem;">${message}</div>`;
+        }
+
+        if (messageDiv) {
+          messageDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+
+          // Auto-hide after 5 seconds for success messages
+          if (type === "success") {
+            setTimeout(() => {
+              messageDiv.innerHTML = "";
+            }, 5000);
+          }
+        }
+      }
+
+      // ========== FERMER MODAL EN CLIQUANT À L'EXTÉRIEUR ==========
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeAllModals();
+          }
+        });
+      });
+
+      // ========== FERMER MODAL AVEC LA TOUCHE ESC ==========
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeAllModals();
+        }
+      });
+
+      // ========== CONNEXION (ORIGINAL) ==========
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value;
+          const motDePasse = document.getElementById("motDePasse").value;
+
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Connexion...";
+          submitBtn.disabled = true;
+
+          try {
+            const response = await fetch(
+              "http://localhost:3000/api/auth/connexion",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email, motDePasse }),
+              },
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+              localStorage.setItem("userId", data.utilisateur.id);
+              localStorage.setItem("userRole", data.utilisateur.role);
+              localStorage.setItem(
+                "userName",
+                `${data.utilisateur.prenom} ${data.utilisateur.nom}`,
+              );
+
+              afficherMessage(
+                "✅ Connexion réussie ! Redirection...",
+                "success",
+              );
+
+              setTimeout(() => {
+                if (data.utilisateur.role === "admin") {
+                  window.location.href = "admin-dashboard.html";
+                } else {
+                  window.location.href = "user-dashboard.html";
+                }
+              }, 1500);
+            } else {
+              afficherMessage(
+                "❌ " + (data.message || "Email ou mot de passe incorrect"),
+                "danger",
+              );
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+            }
+          } catch (error) {
+            console.error("Erreur:", error);
+            afficherMessage("❌ Erreur de connexion au serveur", "danger");
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+
+      function afficherMessage(message, type) {
+        const messageDiv = document.getElementById("message");
+        messageDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        messageDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      // Add floating animation to inputs
+      document.querySelectorAll(".form-input").forEach((input) => {
+        input.addEventListener("focus", function () {
+          const label = this.parentElement.querySelector("label");
+          if (label) label.style.color = "#6366f1";
+        });
+        input.addEventListener("blur", function () {
+          const label = this.parentElement.querySelector("label");
+          if (label) label.style.color = "";
+        });
+      });
+    </script>
+  </body>
+</html>

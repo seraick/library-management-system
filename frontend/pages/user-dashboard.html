@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Espace - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .user-page {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+      }
+      .user-nav {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .user-nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .user-nav .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #6366f1;
+        text-decoration: none;
+      }
+      .user-nav .brand-icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+      }
+      .user-nav .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+      }
+      .user-nav .nav-menu a {
+        color: #475569;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .user-nav .nav-menu a:hover,
+      .user-nav .nav-menu a.active {
+        color: #6366f1;
+      }
+      .user-nav .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .user-nav .user-name {
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .user-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .user-header {
+        margin-bottom: 2rem;
+      }
+      .user-header h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .user-header p {
+        color: #64748b;
+      }
+      .tabs-user {
+        display: flex;
+        gap: 0.5rem;
+        background: white;
+        padding: 0.5rem;
+        border-radius: 14px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .tab-user {
+        padding: 0.85rem 1.5rem;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .tab-user:hover {
+        color: #1e293b;
+      }
+      .tab-user.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .tab-content-user {
+        display: none;
+      }
+      .tab-content-user.active {
+        display: block;
+      }
+      .profile-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid #f1f5f9;
+      }
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+      }
+      .profile-info h2 {
+        font-size: 1.5rem;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+      }
+      .profile-info p {
+        color: #64748b;
+      }
+      .form-user .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-user label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+      }
+      .form-user input,
+      .form-user textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+      }
+      .form-user input:focus,
+      .form-user textarea:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      }
+      .form-user input:disabled {
+        background: #f8fafc;
+        color: #64748b;
+      }
+      .form-user .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .table-user {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+      .table-user table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .table-user th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+      }
+      .table-user td {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+      }
+      .table-user tr:hover {
+        background: #f8fafc;
+      }
+      .badge-user {
+        padding: 0.4rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .badge-success {
+        background: #d1fae5;
+        color: #059669;
+      }
+      .badge-warning {
+        background: #fef3c7;
+        color: #d97706;
+      }
+      .badge-danger {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+      .badge-info {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+      .btn-user {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-user:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+      .btn-warning {
+        background: #f59e0b;
+        color: white;
+      }
+      .btn-danger {
+        background: #ef4444;
+        color: white;
+      }
+      .btn-secondary {
+        background: #64748b;
+        color: white;
+      }
+      .notification-card {
+        background: white;
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s;
+      }
+      .notification-card:hover {
+        transform: translateX(5px);
+      }
+      .notification-card.unread {
+        border-left: 4px solid #6366f1;
+        background: #f8fafc;
+      }
+      .notification-content h4 {
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+      }
+      .notification-content p {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+      .notification-content small {
+        color: #94a3b8;
+      }
+      .empty-user {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #64748b;
+      }
+      .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Hamburger Button Styles */
+      .user-nav .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+      }
+
+      .user-nav .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: #6366f1;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+
+      .user-nav .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+
+      .user-nav .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .user-nav .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      .mobile-menu-overlay {
+        visibility: hidden;
+        opacity: 0;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        transition:
+          visibility 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .mobile-menu-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      /* ========== MOBILE RESPONSIVE ========== */
+      @media (max-width: 1200px) {
+        .user-content {
+          max-width: 100%;
+          padding: 1.5rem;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .user-nav .container {
+          padding: 0 1rem;
+        }
+        .user-content {
+          padding: 1.5rem 1rem;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .user-nav .hamburger {
+          display: flex;
+        }
+
+        .user-nav .nav-menu {
+          visibility: hidden;
+          opacity: 0;
+          transform: translateX(100%);
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 280px;
+          background: white;
+          flex-direction: column;
+          padding: 5rem 1.5rem 1.5rem;
+          gap: 0;
+          box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+          transition:
+            visibility 0.3s ease,
+            opacity 0.3s ease,
+            transform 0.3s ease;
+          z-index: 1000;
+          overflow-y: auto;
+        }
+
+        .user-nav .nav-menu.show {
+          visibility: visible;
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        .user-nav .nav-menu.show li {
+          margin-bottom: 0;
+        }
+
+        .user-nav .nav-menu.show a {
+          display: block;
+          padding: 1rem;
+          color: #475569;
+          border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+          text-decoration: none;
+        }
+
+        .user-nav .nav-menu.show a:hover {
+          color: #6366f1;
+          background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Hide desktop user-info on mobile */
+        .user-nav .user-info {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .user-nav {
+          padding: 0.75rem 0;
+        }
+        .user-nav .container {
+          padding: 0 1rem;
+        }
+        .user-nav .navbar-brand {
+          font-size: 1.25rem;
+        }
+        .user-nav .brand-icon {
+          width: 38px;
+          height: 38px;
+          font-size: 1.25rem;
+        }
+
+        .user-content {
+          padding: 1rem;
+        }
+        .user-header {
+          margin-bottom: 1.25rem;
+        }
+        .user-header h1 {
+          font-size: 1.5rem;
+        }
+        .user-header p {
+          font-size: 0.9rem;
+        }
+
+        .tabs-user {
+          gap: 0.35rem;
+          padding: 0.5rem;
+          margin-bottom: 1.25rem;
+          border-radius: 10px;
+        }
+        .tab-user {
+          flex: 1 1 40%;
+          padding: 0.6rem 0.75rem;
+          font-size: 0.8rem;
+          text-align: center;
+          white-space: nowrap;
+        }
+        .tab-user::before {
+          margin-right: 0.25rem;
+          font-size: 0.9rem;
+        }
+
+        .tab-content-user h2 {
+          font-size: 1.25rem;
+          margin-bottom: 1rem;
+        }
+
+        .profile-card {
+          padding: 1.25rem;
+          border-radius: 16px;
+        }
+        .profile-header {
+          flex-direction: column;
+          gap: 0.75rem;
+          margin-bottom: 1.25rem;
+          padding-bottom: 1.25rem;
+        }
+        .profile-avatar {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+        .profile-info h2 {
+          font-size: 1.25rem;
+        }
+        .profile-info p {
+          font-size: 0.9rem;
+        }
+
+        .form-user .grid-2 {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+        .form-user .form-group {
+          margin-bottom: 0.75rem;
+        }
+        .form-user label {
+          font-size: 0.9rem;
+          margin-bottom: 0.35rem;
+        }
+        .form-user input,
+        .form-user textarea {
+          padding: 0.7rem 0.85rem;
+          font-size: 0.9rem;
+          border-radius: 10px;
+        }
+        .form-user button[type="submit"] {
+          width: 100%;
+          padding: 0.85rem;
+          margin-top: 0.5rem;
+        }
+
+        .table-user {
+          font-size: 0.85rem;
+          border-radius: 12px;
+          overflow-x: auto;
+        }
+        .table-user table {
+          min-width: 500px;
+        }
+        .table-user th {
+          padding: 0.75rem 0.5rem;
+          font-size: 0.8rem;
+        }
+        .table-user td {
+          padding: 0.75rem 0.5rem;
+        }
+        .badge-user {
+          font-size: 0.7rem;
+          padding: 0.25rem 0.5rem;
+        }
+        .btn-user {
+          padding: 0.4rem 0.6rem;
+          font-size: 0.75rem;
+        }
+
+        .notification-card {
+          flex-direction: column;
+          gap: 0.75rem;
+          align-items: flex-start;
+          padding: 1rem;
+          border-radius: 12px;
+        }
+        .notification-content h4 {
+          font-size: 0.95rem;
+        }
+        .notification-content p {
+          font-size: 0.85rem;
+        }
+        .notification-content small {
+          font-size: 0.8rem;
+        }
+        .notification-card .btn {
+          width: 100%;
+          padding: 0.6rem;
+          font-size: 0.85rem;
+        }
+
+        .empty-user {
+          padding: 2rem 1rem;
+        }
+        .empty-icon {
+          font-size: 2.5rem;
+        }
+        .empty-user h3 {
+          font-size: 1.1rem;
+        }
+        .empty-user p {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .user-nav .navbar-brand {
+          font-size: 1.1rem;
+        }
+        .user-nav .brand-icon {
+          width: 32px;
+          height: 32px;
+          font-size: 1rem;
+        }
+
+        .user-header h1 {
+          font-size: 1.35rem;
+        }
+        .user-header p {
+          font-size: 0.85rem;
+        }
+
+        .tabs-user {
+          gap: 0.25rem;
+        }
+        .tab-user {
+          flex: 1 1 45%;
+          padding: 0.5rem 0.5rem;
+          font-size: 0.75rem;
+        }
+
+        .profile-card {
+          padding: 1rem;
+        }
+        .profile-info h2 {
+          font-size: 1.1rem;
+        }
+
+        .form-user input,
+        .form-user textarea {
+          padding: 0.6rem 0.75rem;
+          font-size: 0.85rem;
+        }
+
+        .table-user {
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .user-nav .navbar-brand span {
+          display: none;
+        }
+
+        .user-header h1 {
+          font-size: 1.2rem;
+        }
+
+        .tab-user {
+          font-size: 0.7rem;
+          padding: 0.45rem 0.35rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="user-page">
+    <nav class="user-nav">
+      <div class="container">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-icon">📚</div>
+          <span>Libra</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="user-dashboard.html" class="active">Accueil</a></li>
+          <li><a href="search.html">Rechercher</a></li>
+        </ul>
+        <div class="user-info" id="user-info">
+          <span class="user-name" id="userName"></span>
+          <button
+            class="btn btn-primary"
+            onclick="deconnexion()"
+            style="padding: 0.6rem 1.25rem"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+    <div class="user-content">
+      <div class="user-header">
+        <h1>👤 Mon Espace Personnel</h1>
+        <p>Gérez vos emprunts, réservations et profil</p>
+      </div>
+
+      <div class="tabs-user">
+        <button class="tab-user active" onclick="changerTab('emprunts', event)">
+          📖 Mes Emprunts
+        </button>
+        <button class="tab-user" onclick="changerTab('reservations', event)">
+          🔔 Mes Réservations
+        </button>
+        <button class="tab-user" onclick="changerTab('profil', event)">
+          👤 Mon Profil
+        </button>
+        <button class="tab-user" onclick="changerTab('notifications', event)">
+          🔔 Notifications
+        </button>
+      </div>
+
+      <div id="emprunts-tab" class="tab-content-user active">
+        <h2 style="margin-bottom: 1.5rem; color: #1e293b">
+          Mes Emprunts en cours
+        </h2>
+        <div id="emprunts-list"></div>
+      </div>
+
+      <div id="reservations-tab" class="tab-content-user">
+        <h2 style="margin-bottom: 1.5rem; color: #1e293b">Mes Réservations</h2>
+        <div id="reservations-list"></div>
+      </div>
+
+      <div id="profil-tab" class="tab-content-user">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-info">
+              <h2 id="profileName">Mon Profil</h2>
+              <p id="profileEmail">Chargement...</p>
+            </div>
+          </div>
+          <form id="profilForm" class="form-user">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" id="prenom" required />
+              </div>
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" id="nom" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" disabled />
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" id="telephone" />
+            </div>
+            <div class="form-group">
+              <label>Adresse</label>
+              <textarea id="adresse" rows="3"></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="padding: 1rem 2rem; border-radius: 12px"
+            >
+              💾 Mettre à jour
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="notifications-tab" class="tab-content-user">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+          "
+        >
+          <h2 style="color: #1e293b">Mes Notifications</h2>
+          <button
+            class="btn btn-secondary"
+            onclick="marquerToutLu()"
+            style="padding: 0.6rem 1.25rem; border-radius: 10px"
+          >
+            ✓ Tout marquer lu
+          </button>
+        </div>
+        <div id="notifications-list"></div>
+      </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+      verifierAuth();
+      document.getElementById("userName").textContent =
+        localStorage.getItem("userName");
+      chargerEmprunts();
+      chargerReservations();
+      chargerProfil();
+      chargerNotifications();
+
+      function changerTab(tab, event) {
+        document
+          .querySelectorAll(".tab-user")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content-user")
+          .forEach((c) => c.classList.remove("active"));
+        event.target.classList.add("active");
+        document.getElementById(tab + "-tab").classList.add("active");
+      }
+
+      async function chargerEmprunts() {
+        try {
+          document.getElementById("emprunts-list").innerHTML =
+            '<div class="empty-user"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const data = await requeteAPI("/emprunts/mes-emprunts");
+          if (data.emprunts.length === 0) {
+            document.getElementById("emprunts-list").innerHTML =
+              '<div class="empty-user"><div class="empty-icon">📚</div><h3>Aucun emprunt</h3><p>Vous n\'avez pas d\'emprunt en cours</p></div>';
+            return;
+          }
+          let html =
+            '<div class="table-user"><table><thead><tr><th>Livre</th><th>Statut</th><th>Date demande</th><th>Date retour</th><th>Actions</th></tr></thead><tbody>';
+          data.emprunts.forEach((e) => {
+            html += `<tr><td>${e.title}</td><td><span class="badge-user ${obtenirBadgeStatut(e.status)}">${obtenirTexteStatut(e.status)}</span></td><td>${formaterDate(e.request_date)}</td><td>${e.due_date ? formaterDate(e.due_date) : "-"}</td><td>${e.status === "borrowed" ? `<button class="btn-user btn-warning" onclick="prolongerEmprunt(${e.borrow_id})">⏰ Prolonger</button>` : "-"}</td></tr>`;
+          });
+          html += "</tbody></table></div>";
+          document.getElementById("emprunts-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("emprunts-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function chargerReservations() {
+        try {
+          document.getElementById("reservations-list").innerHTML =
+            '<div class="empty-user"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const data = await requeteAPI("/emprunts/mes-reservations");
+          if (data.reservations.length === 0) {
+            document.getElementById("reservations-list").innerHTML =
+              '<div class="empty-user"><div class="empty-icon">🔔</div><h3>Aucune réservation</h3><p>Vous n\'avez pas de réservation</p></div>';
+            return;
+          }
+          let html =
+            '<div class="table-user"><table><thead><tr><th>Livre</th><th>Date réservation</th><th>Expire le</th><th>Actions</th></tr></thead><tbody>';
+          data.reservations.forEach((r) => {
+            html += `<tr><td>${r.title}</td><td>${formaterDate(r.reservation_date)}</td><td>${formaterDate(r.expiry_date)}</td><td><button class="btn-user btn-danger" onclick="annulerReservation(${r.reservation_id})">❌ Annuler</button></td></tr>`;
+          });
+          html += "</tbody></table></div>";
+          document.getElementById("reservations-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("reservations-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function chargerProfil() {
+        try {
+          const data = await requeteAPI("/auth/profil");
+          const user = data.utilisateur;
+          document.getElementById("prenom").value = user.first_name;
+          document.getElementById("nom").value = user.last_name;
+          document.getElementById("email").value = user.email;
+          document.getElementById("telephone").value = user.phone || "";
+          document.getElementById("adresse").value = user.address || "";
+          document.getElementById("profileName").textContent =
+            user.first_name + " " + user.last_name;
+          document.getElementById("profileEmail").textContent = user.email;
+        } catch (error) {
+          alert("Erreur: " + error.message);
+        }
+      }
+
+      document
+        .getElementById("profilForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await requeteAPI("/auth/profil", {
+              method: "PUT",
+              body: JSON.stringify({
+                prenom: document.getElementById("prenom").value,
+                nom: document.getElementById("nom").value,
+                telephone: document.getElementById("telephone").value,
+                adresse: document.getElementById("adresse").value,
+              }),
+            });
+            localStorage.setItem(
+              "userName",
+              document.getElementById("prenom").value +
+                " " +
+                document.getElementById("nom").value,
+            );
+            document.getElementById("userName").textContent =
+              localStorage.getItem("userName");
+            document.getElementById("profileName").textContent =
+              document.getElementById("prenom").value +
+              " " +
+              document.getElementById("nom").value;
+            alert("✅ Profil mis à jour avec succès");
+          } catch (error) {
+            alert("❌ " + error.message);
+          }
+        });
+
+      async function prolongerEmprunt(id) {
+        if (!confirm("Prolonger cet emprunt de 7 jours ?")) return;
+        try {
+          await requeteAPI(`/emprunts/${id}/prolonger`, { method: "PUT" });
+          alert("✅ Emprunt prolongé");
+          chargerEmprunts();
+        } catch (error) {
+          alert("❌ " + error.message);
+        }
+      }
+
+      async function annulerReservation(id) {
+        if (!confirm("Annuler cette réservation ?")) return;
+        try {
+          await requeteAPI(`/emprunts/reservation/${id}`, { method: "DELETE" });
+          alert("✅ Réservation annulée");
+          chargerReservations();
+        } catch (error) {
+          alert("❌ " + error.message);
+        }
+      }
+
+      async function chargerNotifications() {
+        try {
+          document.getElementById("notifications-list").innerHTML =
+            '<div class="empty-user"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const data = await requeteAPI("/stats/notifications");
+          if (data.notifications.length === 0) {
+            document.getElementById("notifications-list").innerHTML =
+              '<div class="empty-user"><div class="empty-icon">🔔</div><h3>Aucunes notifications</h3><p>Vous êtes à jour !</p></div>';
+            return;
+          }
+          let html = "";
+          data.notifications.forEach((n) => {
+            html += `<div class="notification-card ${n.is_read ? "" : "unread"}"><div class="notification-content"><h4>${n.title}</h4><p>${n.message}</p><small>${formaterDate(n.created_at)}</small></div>${!n.is_read ? `<button class="btn-user btn-secondary" onclick="marquerLu(${n.notification_id})">✓</button>` : ""}</div>`;
+          });
+          document.getElementById("notifications-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("notifications-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function marquerLu(id) {
+        try {
+          await requeteAPI(`/stats/notifications/${n.notification_id}/lire`, {
+            method: "PUT",
+          });
+          chargerNotifications();
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      async function marquerToutLu() {
+        try {
+          await requeteAPI("/stats/notifications/tout-lire", { method: "PUT" });
+          chargerNotifications();
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    </script>
+
+    <script>
+      // Mobile Menu Toggle
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("nav-menu");
+      const overlay = document.getElementById("mobile-menu-overlay");
+
+      function closeMenu() {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("show");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function openMenu() {
+        hamburger.classList.add("active");
+        navMenu.classList.add("show");
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+          if (navMenu.classList.contains("show")) {
+            closeMenu();
+          } else {
+            openMenu();
+          }
+        });
+
+        overlay.addEventListener("click", closeMenu);
+
+        // Close menu when clicking on nav links
+        navMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeMenu);
+        });
+      }
+    </script>
+  </body>
+</html>

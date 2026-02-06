@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .admin-page {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+      }
+      .admin-nav {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .admin-nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .admin-nav .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: white;
+        text-decoration: none;
+      }
+      .admin-nav .brand-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: white;
+      }
+      .admin-nav .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+      }
+      .admin-nav .nav-menu a {
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .admin-nav .nav-menu a:hover,
+      .admin-nav .nav-menu a.active {
+        color: white;
+      }
+      .admin-nav .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .admin-nav .user-name {
+        color: white;
+        font-weight: 500;
+      }
+      .admin-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      .admin-header {
+        margin-bottom: 2rem;
+      }
+      .admin-header h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .admin-header p {
+        color: #64748b;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+      }
+      .stat-icon.book {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .stat-icon.users {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+      .stat-icon.borrow {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .stat-icon.pending {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      .stat-info h3 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .stat-info p {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+      .tabs-modern {
+        display: flex;
+        gap: 0.5rem;
+        background: white;
+        padding: 0.5rem;
+        border-radius: 14px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .tab-modern {
+        padding: 0.85rem 1.5rem;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .tab-modern:hover {
+        color: #1e293b;
+      }
+      .tab-modern.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .tab-content-modern {
+        display: none;
+      }
+      .tab-content-modern.active {
+        display: block;
+      }
+      .table-modern {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .table-modern table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .table-modern th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+      }
+      .table-modern td {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+      }
+      .table-modern tr:hover {
+        background: #f8fafc;
+      }
+      .badge-modern {
+        padding: 0.4rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .badge-success {
+        background: #d1fae5;
+        color: #059669;
+      }
+      .badge-warning {
+        background: #fef3c7;
+        color: #d97706;
+      }
+      .badge-danger {
+        background: #fee2e2;
+        color: #dc2626;
+      }
+      .badge-info {
+        background: #dbeafe;
+        color: #2563eb;
+      }
+      .badge-secondary {
+        background: #f1f5f9;
+        color: #64748b;
+      }
+      .btn-modern {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-right: 0.5rem;
+      }
+      .btn-success {
+        background: #10b981;
+        color: white;
+      }
+      .btn-danger {
+        background: #ef4444;
+        color: white;
+      }
+      .btn-warning {
+        background: #f59e0b;
+        color: white;
+      }
+      .btn-primary {
+        background: #6366f1;
+        color: white;
+      }
+      .btn-modern:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+      .modal-admin {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .modal-admin.active {
+        display: flex;
+      }
+      .modal-content-admin {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 700px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-header-admin {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .modal-title-admin {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      .modal-close-admin {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #64748b;
+        cursor: pointer;
+      }
+      .form-modern .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-modern label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+      }
+      .form-modern input,
+      .form-modern select,
+      .form-modern textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: border-color 0.3s;
+      }
+      .form-modern input:focus,
+      .form-modern select:focus,
+      .form-modern textarea:focus {
+        outline: none;
+        border-color: #6366f1;
+      }
+      .form-modern .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-modern .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+      }
+      .filter-bar {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .filter-bar select {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        min-width: 180px;
+      }
+
+      /* ========== MOBILE RESPONSIVE ========== */
+      @media (max-width: 1200px) {
+        .admin-content {
+          max-width: 100%;
+          padding: 1.5rem;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .admin-nav .container {
+          padding: 0 1rem;
+        }
+        .admin-content {
+          padding: 1.5rem 1rem;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-card {
+          padding: 1rem;
+        }
+        .stat-icon {
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+        }
+        .stat-info h3 {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .admin-nav {
+          padding: 0.75rem 0;
+        }
+        .admin-nav .nav-menu {
+          display: none;
+        }
+        .admin-nav .container {
+          padding: 0 1rem;
+        }
+        .admin-nav .navbar-brand {
+          font-size: 1.1rem;
+        }
+        .admin-nav .brand-icon {
+          width: 35px;
+          height: 35px;
+          font-size: 1rem;
+        }
+        .admin-nav .user-info {
+          gap: 0.5rem;
+        }
+        .admin-nav .user-name {
+          display: none;
+        }
+        .admin-nav .btn {
+          padding: 0.5rem 1rem;
+          font-size: 0.85rem;
+        }
+
+        .admin-content {
+          padding: 1rem;
+        }
+        .admin-header {
+          margin-bottom: 1.25rem;
+        }
+        .admin-header h1 {
+          font-size: 1.5rem;
+        }
+        .admin-header p {
+          font-size: 0.9rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0.75rem;
+          margin-bottom: 1.25rem;
+        }
+        .stat-card {
+          padding: 0.85rem;
+          border-radius: 12px;
+        }
+        .stat-icon {
+          width: 45px;
+          height: 45px;
+          font-size: 1.25rem;
+          border-radius: 10px;
+        }
+        .stat-info h3 {
+          font-size: 1.25rem;
+        }
+        .stat-info p {
+          font-size: 0.8rem;
+        }
+
+        .tabs-modern {
+          gap: 0.35rem;
+          padding: 0.5rem;
+          margin-bottom: 1.25rem;
+          border-radius: 10px;
+        }
+        .tab-modern {
+          flex: 1 1 40%;
+          padding: 0.6rem 0.75rem;
+          font-size: 0.8rem;
+          text-align: center;
+        }
+
+        .filter-bar {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
+        }
+        .filter-bar .btn {
+          flex: 1 1 100%;
+          padding: 0.75rem;
+        }
+        .filter-bar select {
+          flex: 1 1 100%;
+          min-width: 100%;
+          padding: 0.7rem 0.85rem;
+        }
+
+        .table-modern {
+          font-size: 0.85rem;
+          border-radius: 12px;
+          overflow-x: auto;
+        }
+        .table-modern table {
+          min-width: 600px;
+        }
+        .table-modern th {
+          padding: 0.75rem 0.5rem;
+          font-size: 0.8rem;
+        }
+        .table-modern td {
+          padding: 0.75rem 0.5rem;
+        }
+        .badge-modern {
+          font-size: 0.7rem;
+          padding: 0.25rem 0.5rem;
+        }
+        .btn-modern {
+          padding: 0.4rem 0.6rem;
+          font-size: 0.75rem;
+          margin-right: 0.25rem;
+        }
+
+        .modal-admin {
+          padding: 1rem;
+          align-items: flex-end;
+        }
+        .modal-content-admin {
+          padding: 1.5rem;
+          border-radius: 16px;
+          max-height: 85vh;
+        }
+        .modal-title-admin {
+          font-size: 1.25rem;
+        }
+
+        .form-modern .grid-2,
+        .form-modern .grid-3 {
+          grid-template-columns: 1fr;
+          gap: 0.75rem;
+        }
+        .form-modern .form-group {
+          margin-bottom: 0.75rem;
+        }
+        .form-modern label {
+          font-size: 0.9rem;
+          margin-bottom: 0.35rem;
+        }
+        .form-modern input,
+        .form-modern select,
+        .form-modern textarea {
+          padding: 0.7rem 0.85rem;
+          font-size: 0.9rem;
+          border-radius: 10px;
+        }
+        .form-modern button[type="submit"] {
+          width: 100%;
+          padding: 0.85rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .admin-nav .navbar-brand span {
+          display: none;
+        }
+
+        .admin-header h1 {
+          font-size: 1.35rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 0.5rem;
+        }
+        .stat-card {
+          padding: 0.75rem;
+        }
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 1.1rem;
+        }
+        .stat-info h3 {
+          font-size: 1.1rem;
+        }
+        .stat-info p {
+          font-size: 0.75rem;
+        }
+
+        .tabs-modern {
+          gap: 0.25rem;
+        }
+        .tab-modern {
+          flex: 1 1 45%;
+          padding: 0.5rem 0.5rem;
+          font-size: 0.75rem;
+        }
+
+        .table-modern {
+          font-size: 0.8rem;
+        }
+
+        .modal-content-admin {
+          padding: 1.25rem;
+        }
+        .modal-title-admin {
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .admin-header h1 {
+          font-size: 1.2rem;
+        }
+
+        .stat-card {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.5rem;
+        }
+
+        .tab-modern {
+          font-size: 0.7rem;
+          padding: 0.45rem 0.35rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="admin-page">
+    <nav class="admin-nav">
+      <div class="container">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-icon">📚</div>
+          <span>Libra Admin</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+          <li>
+            <a href="admin-dashboard.html" class="active">Tableau de bord</a>
+          </li>
+        </ul>
+        <div class="user-info" id="user-info">
+          <span class="user-name" id="userName"></span>
+          <button
+            class="btn btn-primary"
+            onclick="deconnexion()"
+            style="padding: 0.6rem 1.25rem"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+    <div class="admin-content">
+      <div class="admin-header">
+        <h1>📊 Tableau de Bord Administrateur</h1>
+        <p>Gérez votre bibliothèque efficacement</p>
+      </div>
+
+      <div id="statistiques" class="stats-grid"></div>
+
+      <div class="tabs-modern">
+        <button class="tab-modern active" onclick="changerTab('livres', event)">
+          📚 Livres
+        </button>
+        <button class="tab-modern" onclick="changerTab('emprunts', event)">
+          📖 Emprunts
+        </button>
+        <button class="tab-modern" onclick="changerTab('utilisateurs', event)">
+          👥 Utilisateurs
+        </button>
+        <button class="tab-modern" onclick="changerTab('stats', event)">
+          📈 Statistiques
+        </button>
+      </div>
+
+      <div id="livres-tab" class="tab-content-modern active">
+        <div class="filter-bar">
+          <button class="btn btn-primary" onclick="afficherModalAjoutLivre()">
+            + Ajouter un livre
+          </button>
+        </div>
+        <div id="livres-list"></div>
+      </div>
+
+      <div id="emprunts-tab" class="tab-content-modern">
+        <div class="filter-bar">
+          <select id="statutFilter" onchange="chargerEmprunts()">
+            <option value="">Tous les statuts</option>
+            <option value="pending">En attente</option>
+            <option value="approved">Approuvés</option>
+            <option value="borrowed">Empruntés</option>
+            <option value="overdue">En retard</option>
+            <option value="returned">Retournés</option>
+          </select>
+        </div>
+        <div id="emprunts-list"></div>
+      </div>
+
+      <div id="utilisateurs-tab" class="tab-content-modern">
+        <div id="utilisateurs-list"></div>
+      </div>
+
+      <div id="stats-tab" class="tab-content-modern">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon book">📚</div>
+            <div class="stat-info">
+              <h3 id="livres-populaires-count">-</h3>
+              <p>Livres Populaires</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon users">📁</div>
+            <div class="stat-info">
+              <h3 id="categories-count">-</h3>
+              <p>Catégories</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon borrow">⏰</div>
+            <div class="stat-info">
+              <h3 id="retards-count">-</h3>
+              <p>Emprunts en retard</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon pending">💰</div>
+            <div class="stat-info">
+              <h3 id="amendes-total">-</h3>
+              <p>Total amendes</p>
+            </div>
+          </div>
+        </div>
+        <div class="table-modern">
+          <table>
+            <thead>
+              <tr>
+                <th>Livre</th>
+                <th>Emprunts</th>
+              </tr>
+            </thead>
+            <tbody id="livres-populaires"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="ajoutLivreModal" class="modal-admin">
+      <div class="modal-content-admin">
+        <div class="modal-header-admin">
+          <h2 class="modal-title-admin">Ajouter un livre</h2>
+          <button
+            class="modal-close-admin"
+            onclick="fermerModal('ajoutLivreModal')"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="ajoutLivreForm" class="form-modern">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>ISBN</label>
+              <input type="text" id="isbn" required />
+            </div>
+            <div class="form-group">
+              <label>Titre</label>
+              <input type="text" id="titre" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Catégorie</label>
+              <select id="categorieId" required></select>
+            </div>
+            <div class="form-group">
+              <label>Auteur</label>
+              <select id="auteurId" required></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Éditeur</label>
+              <input type="text" id="editeur" />
+            </div>
+            <div class="form-group">
+              <label>Année</label>
+              <input type="number" id="anneePublication" />
+            </div>
+            <div class="form-group">
+              <label>Pages</label>
+              <input type="number" id="pages" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Langue</label>
+              <input type="text" id="langue" value="Français" />
+            </div>
+            <div class="form-group">
+              <label>Exemplaires</label>
+              <input type="number" id="nombreExemplaires" value="1" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="description" rows="3"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%; padding: 1rem; border-radius: 10px"
+          >
+            Ajouter le livre
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="modifierLivreModal" class="modal-admin">
+      <div class="modal-content-admin">
+        <div class="modal-header-admin">
+          <h2 class="modal-title-admin">Modifier un livre</h2>
+          <button
+            class="modal-close-admin"
+            onclick="fermerModal('modifierLivreModal')"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="modifierLivreForm" class="form-modern">
+          <input type="hidden" id="modifierLivreId" />
+          <input type="hidden" id="modifierAncienTotal" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label>ISBN</label>
+              <input
+                type="text"
+                id="modifierIsbn"
+                required
+                readonly
+                style="background-color: #f1f5f9; cursor: not-allowed"
+              />
+            </div>
+            <div class="form-group">
+              <label>Titre</label>
+              <input type="text" id="modifierTitre" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Catégorie</label>
+              <select id="modifierCategorieId" required></select>
+            </div>
+            <div class="form-group">
+              <label>Auteur</label>
+              <select id="modifierAuteurId" required></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>Éditeur</label>
+              <input type="text" id="modifier_editeur" />
+            </div>
+            <div class="form-group">
+              <label>Année</label>
+              <input type="number" id="modifier_anneePublication" />
+            </div>
+            <div class="form-group">
+              <label>Pages</label>
+              <input type="number" id="modifier_pages" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Langue</label>
+              <input type="text" id="modifier_langue" />
+            </div>
+            <div class="form-group">
+              <label>Exemplaires</label>
+              <input type="number" id="modifier_nombreExemplaires" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="modifier_description" rows="3"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-warning"
+            style="width: 100%; padding: 1rem; border-radius: 10px"
+          >
+            Modifier le livre
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+      verifierAuth();
+      verifierAdmin();
+      document.getElementById("userName").textContent =
+        localStorage.getItem("userName");
+      chargerStatistiques();
+      chargerLivres();
+      chargerEmprunts();
+      chargerUtilisateurs();
+      chargerStatistiquesDetaillees();
+
+      function changerTab(tab, event) {
+        document
+          .querySelectorAll(".tab-modern")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content-modern")
+          .forEach((c) => c.classList.remove("active"));
+        event.target.classList.add("active");
+        document.getElementById(tab + "-tab").classList.add("active");
+      }
+
+      async function chargerStatistiques() {
+        try {
+          const data = await requeteAPI("/stats/generales");
+          const s = data.statistiques;
+          document.getElementById("statistiques").innerHTML = `
+                    <div class="stat-card"><div class="stat-icon book">📚</div><div class="stat-info"><h3>${s.total_livres}</h3><p>Livres</p></div></div>
+                    <div class="stat-card"><div class="stat-icon users">👥</div><div class="stat-info"><h3>${s.total_utilisateurs}</h3><p>Utilisateurs</p></div></div>
+                    <div class="stat-card"><div class="stat-icon borrow">📖</div><div class="stat-info"><h3>${s.emprunts_actifs}</h3><p>Emprunts actifs</p></div></div>
+                    <div class="stat-card"><div class="stat-icon pending">⏳</div><div class="stat-info"><h3>${s.demandes_en_attente}</h3><p>En attente</p></div></div>
+                `;
+        } catch (error) {
+          console.error("Erreur:", error);
+        }
+      }
+
+      async function chargerLivres() {
+        try {
+          document.getElementById("livres-list").innerHTML =
+            '<div class="loading-modern"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const data = await requeteAPI("/livres");
+          let html =
+            '<div class="table-modern"><table><thead><tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Disponibilité</th><th>Actions</th></tr></thead><tbody>';
+          data.livres.forEach((l) => {
+            html += `<tr><td>${l.title}</td><td>${l.auteur_nom || "-"}</td><td>${l.category_name || "-"}</td><td><span class="badge-modern ${l.available_copies > 0 ? "badge-success" : "badge-danger"}">${l.available_copies}/${l.total_copies}</span></td><td><button class="btn-modern btn-warning" onclick="afficherModalModificationLivre(${l.book_id})">✏️</button><button class="btn-modern btn-danger" onclick="supprimerLivre(${l.book_id})">🗑️</button></td></tr>`;
+          });
+          html += "</tbody></table></div>";
+          document.getElementById("livres-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("livres-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function chargerEmprunts() {
+        try {
+          document.getElementById("emprunts-list").innerHTML =
+            '<div class="loading-modern"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const statut = document.getElementById("statutFilter")?.value || "";
+          const data = await requeteAPI(
+            `/emprunts${statut ? "?statut=" + statut : ""}`,
+          );
+          let html =
+            '<div class="table-modern"><table><thead><tr><th>Utilisateur</th><th>Livre</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead><tbody>';
+          data.emprunts.forEach((e) => {
+            let actions = "";
+            if (e.status === "pending")
+              actions =
+                '<button class="btn-modern btn-success" onclick="approuverEmprunt(' +
+                e.borrow_id +
+                ')">✓</button><button class="btn-modern btn-danger" onclick="rejeterEmprunt(' +
+                e.borrow_id +
+                ')">✗</button>';
+            else if (e.status === "approved")
+              actions =
+                '<button class="btn-modern btn-primary" onclick="marquerEmprunte(' +
+                e.borrow_id +
+                ')">📚</button>';
+            else if (e.status === "borrowed" || e.status === "overdue")
+              actions =
+                '<button class="btn-modern btn-warning" onclick="retournerLivre(' +
+                e.borrow_id +
+                ')">↩️</button>';
+            html += `<tr><td>${e.nom_utilisateur}</td><td>${e.title}</td><td>${formaterDate(e.request_date)}</td><td><span class="badge-modern ${obtenirBadgeStatut(e.status)}">${obtenirTexteStatut(e.status)}</span></td><td>${actions}</td></tr>`;
+          });
+          html += "</tbody></table></div>";
+          document.getElementById("emprunts-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("emprunts-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function chargerUtilisateurs() {
+        try {
+          document.getElementById("utilisateurs-list").innerHTML =
+            '<div class="loading-modern"><div class="loading-spinner"></div><p>Chargement...</p></div>';
+          const data = await requeteAPI("/utilisateurs");
+          let html =
+            '<div class="table-modern"><table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead><tbody>';
+          data.utilisateurs.forEach((u) => {
+            const actions =
+              u.status === "active"
+                ? '<button class="btn-modern btn-warning" onclick="suspendreUser(' +
+                  u.user_id +
+                  ')">⏸️</button>'
+                : '<button class="btn-modern btn-success" onclick="activerUser(' +
+                  u.user_id +
+                  ')">▶️</button>';
+            html += `<tr><td>${u.first_name} ${u.last_name}</td><td>${u.email}</td><td><span class="badge-modern badge-info">${u.role}</span></td><td><span class="badge-modern ${obtenirBadgeStatut(u.status)}">${u.status}</span></td><td>${actions}</td></tr>`;
+          });
+          html += "</tbody></table></div>";
+          document.getElementById("utilisateurs-list").innerHTML = html;
+        } catch (error) {
+          document.getElementById("utilisateurs-list").innerHTML =
+            '<p style="color:red;">Erreur: ' + error.message + "</p>";
+        }
+      }
+
+      async function chargerStatistiquesDetaillees() {
+        try {
+          const data = await requeteAPI("/stats/generales");
+          document.getElementById("livres-populaires-count").textContent =
+            data.livres_plus_empruntes?.length || 0;
+          document.getElementById("categories-count").textContent =
+            data.categories_populaires?.length || 0;
+
+          const retards = await requeteAPI("/stats/retards");
+          document.getElementById("retards-count").textContent =
+            retards.emprunts_retard?.length || 0;
+          let totalAmende = 0;
+          retards.emprunts_retard?.forEach(
+            (r) => (totalAmende += r.amende_calculee || 0),
+          );
+          document.getElementById("amendes-total").textContent =
+            totalAmende.toLocaleString() + " ₵";
+
+          let html = "";
+          data.livres_plus_empruntes?.forEach((l) => {
+            html += `<tr><td>${l.title}</td><td><span class="badge-modern badge-info">${l.nombre_emprunts}</span></td></tr>`;
+          });
+          document.getElementById("livres-populaires").innerHTML =
+            html || '<tr><td colspan="2">Aucune donnée</td></tr>';
+        } catch (error) {
+          console.error("Erreur:", error);
+        }
+      }
+
+      async function afficherModalAjoutLivre() {
+        const categories = await requeteAPI("/livres/categories");
+        const auteurs = await requeteAPI("/livres/auteurs");
+        const catSelect = document.getElementById("categorieId");
+        catSelect.innerHTML = '<option value="">Sélectionner</option>';
+        categories.categories.forEach(
+          (c) =>
+            (catSelect.innerHTML += `<option value="${c.category_id}">${c.category_name}</option>`),
+        );
+        const autSelect = document.getElementById("auteurId");
+        autSelect.innerHTML = '<option value="">Sélectionner</option>';
+        auteurs.auteurs.forEach(
+          (a) =>
+            (autSelect.innerHTML += `<option value="${a.author_id}">${a.first_name} ${a.last_name}</option>`),
+        );
+        document.getElementById("ajoutLivreModal").classList.add("active");
+      }
+
+      document
+        .getElementById("ajoutLivreForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            await requeteAPI("/livres", {
+              method: "POST",
+              body: JSON.stringify({
+                isbn: document.getElementById("isbn").value,
+                titre: document.getElementById("titre").value,
+                categorieId: document.getElementById("categorieId").value,
+                auteurId: document.getElementById("auteurId").value,
+                editeur: document.getElementById("editeur").value,
+                anneePublication:
+                  document.getElementById("anneePublication").value,
+                langue: document.getElementById("langue").value,
+                pages: document.getElementById("pages").value,
+                description: document.getElementById("description").value,
+                nombreExemplaires:
+                  document.getElementById("nombreExemplaires").value,
+              }),
+            });
+            alert("✅ Livre ajouté avec succès");
+            fermerModal("ajoutLivreModal");
+            chargerLivres();
+            document.getElementById("ajoutLivreForm").reset();
+          } catch (error) {
+            alert("❌ " + error.message);
+          }
+        });
+
+      async function afficherModalModificationLivre(id) {
+        try {
+          const data = await requeteAPI(`/livres/${id}`);
+          const livre = data.livre;
+
+          const categories = await requeteAPI("/livres/categories");
+          const auteurs = await requeteAPI("/livres/auteurs");
+
+          const catSelect = document.getElementById("modifierCategorieId");
+          catSelect.innerHTML = "";
+          categories.categories.forEach((c) => {
+            const option = document.createElement("option");
+            option.value = c.category_id;
+            option.textContent = c.category_name;
+            if (c.category_id === livre.category_id) {
+              option.selected = true;
+            }
+            catSelect.appendChild(option);
+          });
+
+          const autSelect = document.getElementById("modifierAuteurId");
+          autSelect.innerHTML = "";
+          auteurs.auteurs.forEach((a) => {
+            const option = document.createElement("option");
+            option.value = a.author_id;
+            option.textContent = `${a.first_name} ${a.last_name}`;
+            if (a.author_id === livre.author_id) {
+              option.selected = true;
+            }
+            autSelect.appendChild(option);
+          });
+
+          document.getElementById("modifierLivreId").value = livre.book_id;
+          document.getElementById("modifierAncienTotal").value =
+            livre.total_copies;
+          document.getElementById("modifierIsbn").value = livre.isbn;
+          document.getElementById("modifierTitre").value = livre.title;
+          document.getElementById("modifier_editeur").value =
+            livre.publisher || "";
+          document.getElementById("modifier_anneePublication").value =
+            livre.publication_year || "";
+          document.getElementById("modifier_pages").value = livre.pages || "";
+          document.getElementById("modifier_langue").value =
+            livre.language || "";
+          document.getElementById("modifier_nombreExemplaires").value =
+            livre.total_copies;
+          document.getElementById("modifier_description").value =
+            livre.description || "";
+
+          document.getElementById("modifierLivreModal").classList.add("active");
+        } catch (error) {
+          alert("❌ Erreur lors du chargement du livre: " + error.message);
+        }
+      }
+
+      document
+        .getElementById("modifierLivreForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const livreId = document.getElementById("modifierLivreId").value;
+          const nouveauTotal = parseInt(
+            document.getElementById("modifier_nombreExemplaires").value,
+          );
+          const ancienTotal = parseInt(
+            document.getElementById("modifierAncienTotal").value,
+          );
+
+          try {
+            const bodyData = {
+              titre: document.getElementById("modifierTitre").value,
+              categorieId: document.getElementById("modifierCategorieId").value,
+              auteurId: document.getElementById("modifierAuteurId").value,
+              editeur: document.getElementById("modifier_editeur").value,
+              anneePublication: document.getElementById(
+                "modifier_anneePublication",
+              ).value,
+              langue: document.getElementById("modifier_langue").value,
+              pages: document.getElementById("modifier_pages").value,
+              description: document.getElementById("modifier_description")
+                .value,
+              nombreExemplaires: nouveauTotal,
+              ancienTotalExemplaires: ancienTotal,
+            };
+
+            await requeteAPI(`/livres/${livreId}`, {
+              method: "PUT",
+              body: JSON.stringify(bodyData),
+            });
+            alert("✅ Livre modifié avec succès");
+            fermerModal("modifierLivreModal");
+            chargerLivres();
+            chargerStatistiques();
+            chargerStatistiquesDetaillees(); // Rafraîchir aussi les stats détaillées
+          } catch (error) {
+            alert("❌ " + error.message);
+          }
+        });
+
+      function fermerModal(id) {
+        document.getElementById(id).classList.remove("active");
+      }
+    </script>
+
+    <script>
+      // Mobile Menu Toggle for Admin
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.getElementById("nav-menu");
+      const userInfo = document.getElementById("user-info");
+      const overlay = document.getElementById("mobile-menu-overlay");
+
+      if (hamburger && navMenu) {
+        hamburger.addEventListener("click", function () {
+          this.classList.toggle("active");
+          navMenu.classList.toggle("show");
+          userInfo.classList.toggle("show");
+          overlay.classList.toggle("active");
+          document.body.style.overflow = navMenu.classList.contains("show")
+            ? "hidden"
+            : "";
+        });
+
+        overlay.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("show");
+          userInfo.classList.remove("show");
+          overlay.classList.remove("active");
+          document.body.style.overflow = "";
+        });
+      }
+    </script>
+
+    <style>
+      /* Hamburger Menu Styles for Admin */
+      .admin-nav .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 1001;
+      }
+
+      .admin-nav .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: white;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+
+      .admin-nav .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+
+      .admin-nav .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .admin-nav .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      .admin-nav .nav-menu.show {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 280px;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        flex-direction: column;
+        padding: 5rem 1.5rem 2rem;
+        gap: 0;
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+      }
+
+      .admin-nav .nav-menu.show li {
+        margin-bottom: 0;
+      }
+
+      .admin-nav .nav-menu.show a {
+        display: block;
+        padding: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .admin-nav .nav-menu.show a:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .admin-nav .user-info.show {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .admin-nav .user-info.show .user-name {
+        display: block;
+        color: white;
+        font-weight: 500;
+        padding: 0 1rem;
+      }
+
+      .admin-nav .user-info.show .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .mobile-menu-overlay.active {
+        display: block;
+        opacity: 1;
+      }
+
+      @media (max-width: 1024px) {
+        .admin-nav .hamburger {
+          display: flex;
+        }
+      }
+    </style>
+  </body>
+</html>
