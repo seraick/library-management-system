@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement annulé - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .cancel-page {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .cancel-card {
+        background: white;
+        border-radius: 24px;
+        padding: 3rem;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+      .cancel-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 3rem;
+      }
+      .cancel-card h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 1rem;
+      }
+      .cancel-card p {
+        color: #64748b;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+      .cancel-info {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+      .cancel-info h4 {
+        color: #92400e;
+        margin-bottom: 0.5rem;
+      }
+      .cancel-info p {
+        color: #92400e;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+      .cancel-actions {
+        display: flex;
+        gap: 1rem;
+      }
+      .cancel-actions .btn {
+        flex: 1;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .cancel-actions .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .cancel-actions .btn-secondary {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .cancel-actions .btn:hover {
+        transform: translateY(-2px);
+      }
+      @media (max-width: 576px) {
+        .cancel-card {
+          padding: 2rem 1.5rem;
+        }
+        .cancel-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body class="cancel-page">
+    <div class="cancel-card">
+      <div class="cancel-icon">⏳</div>
+      <h1>Paiement non finalisé</h1>
+      <p>Vous n'avez pas complété le processus de paiement.</p>
+
+      <div class="cancel-info">
+        <h4>💡 Vous pouvez réessayer</h4>
+        <p>
+          Si vous avez rencontré un problème, vous pouvez revenir en arrière et
+          réessayer. Votre réservation est toujours disponible.
+        </p>
+      </div>
+
+      <div class="cancel-actions">
+        <a href="subscription.html" class="btn btn-primary"
+          >🔄 Réessayer le paiement</a
+        >
+        <a href="user-dashboard.html" class="btn btn-secondary"
+          >🏠 Retour à l'accueil</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

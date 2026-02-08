@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement réussi - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .success-page {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .success-card {
+        background: white;
+        border-radius: 24px;
+        padding: 3rem;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+      .success-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 3rem;
+        animation: bounce 0.6s ease;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+      .success-card h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 1rem;
+      }
+      .success-card p {
+        color: #64748b;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+      .subscription-details {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+      .subscription-details h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+      .detail-row .label {
+        color: #64748b;
+      }
+      .detail-row .value {
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .success-actions {
+        display: flex;
+        gap: 1rem;
+      }
+      .success-actions .btn {
+        flex: 1;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .success-actions .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .success-actions .btn-secondary {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .success-actions .btn:hover {
+        transform: translateY(-2px);
+      }
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #6366f1;
+        animation: confetti-fall 3s ease-out forwards;
+      }
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 576px) {
+        .success-card {
+          padding: 2rem 1.5rem;
+        }
+        .success-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body class="success-page">
+    <div class="confetti" id="confetti"></div>
+
+    <div class="success-card">
+      <div class="success-icon">🎉</div>
+      <h1>Paiement Réussi!</h1>
+      <p>Félicitations! Votre abonnement est maintenant actif.</p>
+
+      <div class="subscription-details" id="subscription-details">
+        <h3>📋 Détails de l'abonnement</h3>
+        <div class="detail-row">
+          <span class="label">Plan</span>
+          <span class="value" id="detail-plan">Chargement...</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Statut</span>
+          <span class="value" style="color: #10b981">✓ Actif</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Date d'expiration</span>
+          <span class="value" id="detail-expiry">-</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a href="user-dashboard.html" class="btn btn-primary"
+          >📚 Accéder à ma bibliothèque</a
+        >
+        <a href="search.html" class="btn btn-secondary"
+          >🔍 Rechercher un livre</a
+        >
+      </div>
+    </div>
+
+    <script>
+      createConfetti();
+      checkSubscription();
+
+      async function checkSubscription() {
+        const API_URL = "http://localhost:3000/api";
+
+        try {
+          const response = await fetch(API_URL + "/paiements/subscription", {
+            headers: { "user-id": localStorage.getItem("userId") },
+          });
+          const data = await response.json();
+
+          if (data.hasSubscription) {
+            document.getElementById("detail-plan").textContent =
+              data.subscription.plan_name || data.subscription.name;
+            document.getElementById("detail-expiry").textContent = new Date(
+              data.subscription.end_date,
+            ).toLocaleDateString("fr-FR");
+          }
+        } catch (error) {
+          console.error("Erreur:", error);
+        }
+      }
+
+      function createConfetti() {
+        const container = document.getElementById("confetti");
+        const colors = ["#6366f1", "#ec4899", "#10b981", "#f59e0b", "#3b82f6"];
+
+        for (let i = 0; i < 50; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "%";
+          piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDelay = Math.random() * 2 + "s";
+          piece.style.animationDuration = Math.random() * 2 + 2 + "s";
+          container.appendChild(piece);
+        }
+      }
+    </script>
+  </body>
+</html>

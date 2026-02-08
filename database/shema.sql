@@ -212,6 +212,117 @@ CREATE TABLE settings (
     INDEX idx_key (setting_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ============================================================
+-- TABLE: subscription_plans (Plans d'abonnement)
+-- ============================================================
+CREATE TABLE subscription_plans (
+    plan_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    duration_days INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    currency VARCHAR(3) DEFAULT 'XOF',
+    features TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    flutterwave_plan_id VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_active (is_active),
+    INDEX idx_duration (duration_days)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE: subscriptions (Abonnements actifs)
+-- ============================================================
+CREATE TABLE subscriptions (
+    subscription_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    plan_id INT NOT NULL,
+    status ENUM('active', 'cancelled', 'expired', 'trial', 'pending') DEFAULT 'pending',
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    free_trial_used BOOLEAN DEFAULT FALSE,
+    auto_renew BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (plan_id) REFERENCES subscription_plans(plan_id) ON DELETE CASCADE,
+    INDEX idx_user (user_id),
+    INDEX idx_status (status),
+    INDEX idx_end_date (end_date),
+    INDEX idx_active_user (user_id, status, end_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE: payments (Historique des paiements)
+-- ============================================================
+CREATE TABLE payments (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    subscription_id INT,
+    amount DECIMAL(10, 2) NOT NULL,
+    currency VARCHAR(3) DEFAULT 'XOF',
+    payment_method ENUM('mobile_money', 'card', 'bank_transfer', 'trial') NOT NULL,
+    provider ENUM('flutterwave', 'trial') DEFAULT 'flutterwave',
+    provider_transaction_id VARCHAR(255),
+    flutterwave_payment_id VARCHAR(255),
+    status ENUM('pending', 'processing', 'completed', 'failed', 'cancelled', 'refunded') DEFAULT 'pending',
+    phone_number VARCHAR(20),
+    provider_reference VARCHAR(255),
+    metadata TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    completed_at TIMESTAMP NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (subscription_id) REFERENCES subscriptions(subscription_id) ON DELETE SET NULL,
+    INDEX idx_user (user_id),
+    INDEX idx_status (status),
+    INDEX idx_provider (provider),
+    INDEX idx_flutterwave (flutterwave_payment_id),
+    INDEX idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE: user_cards (Cartes bancaires enregistrées pour essai gratuit)
+-- ============================================================
+CREATE TABLE user_cards (
+    card_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    card_type ENUM('visa', 'mastercard', 'mtn', 'moov', 'wave', 'orange') NOT NULL,
+    last_four VARCHAR(4),
+    provider_reference VARCHAR(255),
+    is_active BOOLEAN DEFAULT TRUE,
+    trial_used BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    INDEX idx_user (user_id),
+    INDEX idx_trial_used (trial_used)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE: payment_callbacks (Callbacks Flutterwave)
+-- ============================================================
+CREATE TABLE payment_callbacks (
+    callback_id INT AUTO_INCREMENT PRIMARY KEY,
+    payment_id INT,
+    flutterwave_event_type VARCHAR(100),
+    flutterwave_event_id VARCHAR(255),
+    raw_data TEXT,
+    processed BOOLEAN DEFAULT FALSE,
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (payment_id) REFERENCES payments(payment_id) ON DELETE CASCADE,
+    INDEX idx_event (flutterwave_event_id),
+    INDEX idx_processed (processed)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ============================================================
+-- TABLE: settings (Mise à jour avec paramètres de paiement)
+-- ============================================================
+-- Vider la table settings avant d'insérer les valeurs par défaut
+DELETE FROM settings;
+
 INSERT INTO settings (setting_key, setting_value, description) VALUES
 ('borrow_duration_days', '14', 'Durée d\'emprunt en jours'),
 ('max_borrows_per_user', '5', 'Nombre maximum d\'emprunts par utilisateur'),
@@ -219,9 +330,24 @@ INSERT INTO settings (setting_key, setting_value, description) VALUES
 ('extension_duration_days', '7', 'Durée de prolongation en jours'),
 ('fine_per_day', '0.50', 'Amende par jour de retard (en unité monétaire)'),
 ('reservation_expiry_days', '3', 'Durée de validité d\'une réservation en jours'),
-('max_reservations_per_user', '3', 'Nombre maximum de réservations par utilisateur');
+('max_reservations_per_user', '3', 'Nombre maximum de réservations par utilisateur'),
+('subscription_required', 'true', 'L\'abonnement est requis pour emprunter'),
+('free_trial_days', '7', 'Durée de l\'essai gratuit en jours'),
+('flutterwave_public_key', '', 'Clé publique Flutterwave'),
+('flutterwave_secret_key', '', 'Clé secrète Flutterwave'),
+('flutterwave_encryption_key', '', 'Clé de chiffrement Flutterwave'),
+('flutterwave_environment', 'test', 'Environnement Flutterwave (test/live)');
 
--- Insertion de données de test
+-- ============================================================
+-- PLANS D'ABONNEMENT PAR DÉFAUT
+-- ============================================================
+INSERT INTO subscription_plans (name, description, duration_days, price, currency, features) VALUES
+('Mensuel', 'Abonnement mensuel - Accès illimité aux emprunts', 30, 1500, 'XOF', 'Accès illimité aux livres|5 emprunts simultanés|Prolongations gratuites|Notifications instantanées'),
+('Annuel', 'Abonnement annuel - Économisez 17%!', 365, 15000, 'XOF', 'Accès illimité aux livres|5 emprunts simultanés|Prolongations gratuites|Notifications instantáneas|Réservation prioritaire|Support prioritaire');
+
+-- ============================================================
+-- DONNÉES DE TEST
+-- ============================================================
 
 -- Utilisateurs de test
 INSERT INTO users (first_name, last_name, email, password, phone, address, role, status) VALUES

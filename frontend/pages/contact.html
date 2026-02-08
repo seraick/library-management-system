@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nous Contacter - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .btn span {
+        position: relative;
+        z-index: 1;
+        color: white;
+      }
+
+      .btn-primary span {
+        color: white;
+      }
+
+      .btn-secondary {
+        color: white !important;
+      }
+
+      .btn-secondary span {
+        color: white !important;
+      }
+
+      /* Navbar scrolled button adjustments */
+      .navbar.scrolled .btn-secondary {
+        background: rgba(99, 102, 241, 0.1);
+        border-color: var(--primary);
+        color: var(--primary) !important;
+      }
+
+      .navbar.scrolled .btn-secondary span {
+        color: var(--primary) !important;
+      }
+
+      .contact-hero {
+        background: linear-gradient(
+          135deg,
+          #1a1a2e 0%,
+          #16213e 50%,
+          #0f3460 100%
+        );
+        min-height: 40vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .contact-hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      .contact-hero .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.5;
+        animation: blob 7s infinite;
+      }
+
+      .contact-hero .blob-1 {
+        width: 300px;
+        height: 300px;
+        background: #6366f1;
+        top: -50px;
+        left: -50px;
+      }
+
+      .contact-hero .blob-2 {
+        width: 400px;
+        height: 400px;
+        background: #ec4899;
+        bottom: -100px;
+        right: -100px;
+        animation-delay: -2s;
+      }
+
+      .contact-hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .contact-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        animation: slide-up 0.8s ease-out;
+      }
+
+      .contact-hero h1 .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .contact-hero p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.8);
+        animation: slide-up 0.8s ease-out 0.2s both;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        padding: 5rem 2rem;
+        background: var(--light);
+      }
+
+      .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 3rem;
+      }
+
+      /* Contact Info Card */
+      .contact-info-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        animation: slide-in-left 0.8s ease-out;
+      }
+
+      .contact-info-card h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-info-card p {
+        color: var(--secondary);
+        margin-bottom: 2rem;
+        line-height: 1.7;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: rgba(99, 102, 241, 0.05);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .info-item:hover {
+        background: rgba(99, 102, 241, 0.1);
+        transform: translateX(5px);
+      }
+
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--gradient-1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .info-content h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.25rem;
+      }
+
+      .info-content p {
+        color: var(--secondary);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      .social-contact {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .social-contact h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .social-contact-links {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .social-contact-link {
+        width: 45px;
+        height: 45px;
+        background: var(--glass-bg);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .social-contact-link:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      /* Contact Form */
+      .contact-form-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        animation: slide-in-right 0.8s ease-out;
+      }
+
+      .contact-form-card h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-form-card > p {
+        color: var(--secondary);
+        margin-bottom: 2rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .form-group label span {
+        color: #ef4444;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      }
+
+      .form-control::placeholder {
+        color: #94a3b8;
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-submit {
+        width: 100%;
+        padding: 1.25rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      /* Success Message */
+      .success-message {
+        display: none;
+        text-align: center;
+        padding: 3rem 2rem;
+      }
+
+      .success-message.show {
+        display: block;
+        animation: scale-in 0.5s ease-out;
+      }
+
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--gradient-4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 1.5rem;
+        animation: bounce 0.6s ease-out;
+      }
+
+      .success-message h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.75rem;
+      }
+
+      .success-message p {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        padding: 5rem 2rem;
+        background: white;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .section-header p {
+        color: var(--secondary);
+        font-size: 1.1rem;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .faq-item {
+        background: var(--light);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .faq-item:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .faq-question {
+        width: 100%;
+        padding: 1.5rem;
+        background: none;
+        border: none;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .faq-question:hover {
+        color: var(--primary);
+      }
+
+      .faq-question .icon {
+        width: 30px;
+        height: 30px;
+        background: var(--gradient-1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        color: white;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item.active .faq-question .icon {
+        transform: rotate(45deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .faq-answer-content {
+        padding: 0 1.5rem 1.5rem;
+        color: var(--secondary);
+        line-height: 1.7;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 200px;
+      }
+
+      /* Map Section */
+      .map-section {
+        padding: 0 2rem 5rem;
+        background: var(--light);
+      }
+
+      .map-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .map-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .map-placeholder {
+        height: 400px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+
+      .map-placeholder-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      .map-placeholder p {
+        font-size: 1.1rem;
+        opacity: 0.8;
+      }
+
+      /* WhatsApp Button */
+      .whatsapp-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        z-index: 1000;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .whatsapp-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+      }
+
+      .whatsapp-btn svg {
+        width: 30px;
+        height: 30px;
+        fill: white;
+      }
+
+      .whatsapp-btn::before {
+        content: "";
+        position: absolute;
+        inset: -5px;
+        border-radius: 50%;
+        background: rgba(37, 211, 102, 0.3);
+        animation: pulse-whatsapp 2s infinite;
+      }
+
+      @keyframes pulse-whatsapp {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* WhatsApp in Form Section */
+      .whatsapp-form-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .whatsapp-form-btn {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        background: #25d366;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .whatsapp-form-btn:hover {
+        background: #22c55e;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+      }
+
+      .whatsapp-form-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: white;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-info-card {
+          order: 2;
+        }
+
+        .contact-form-card {
+          order: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .contact-hero {
+          min-height: 30vh;
+          padding-top: 100px;
+        }
+
+        .contact-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .contact-hero p {
+          font-size: 1.1rem;
+        }
+
+        .contact-info-card,
+        .contact-form-card {
+          padding: 1.5rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .map-placeholder {
+          height: 300px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .contact-hero h1 {
+          font-size: 2rem;
+        }
+
+        .contact-section {
+          padding: 3rem 1rem;
+        }
+
+        .info-item {
+          padding: 0.75rem;
+        }
+
+        .info-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+      <div class="container">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-icon">📚</div>
+          <span>Libra</span>
+        </a>
+        <button class="hamburger active" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="navbar-menu active" id="navbar-menu">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li>
+            <a href="index.html#features" class="nav-link">Fonctionnalités</a>
+          </li>
+          <li><a href="search.html" class="nav-link">Livres</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+        <div class="nav-buttons active" id="nav-buttons-desktop">
+          <a href="login.html" class="btn btn-secondary"
+            ><span>Connexion</span></a
+          >
+          <a href="register.html" class="btn btn-primary"
+            ><span>Inscription</span></a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+      <div class="contact-hero-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+      <div class="contact-hero-content">
+        <h1>Contactez-<span class="gradient-text">Nous</span></h1>
+        <p>
+          Une question, une suggestion ou besoin d'aide ? Notre équipe est là
+          pour vous accompagner dans votre aventure littéraire.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info-card">
+            <h3>Informations de Contact</h3>
+            <p>
+              N'hésitez pas à nous contacter par téléphone, email ou via nos
+              réseaux sociaux. Nous respondons généralement sous 24 heures.
+            </p>
+
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-content">
+                <h4>Adresse</h4>
+                <p>cocotomey godomey, Benin</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📧</div>
+              <div class="info-content">
+                <h4>Email</h4>
+                <p>contact@libra-bibliotheque.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-content">
+                <h4>Téléphone</h4>
+                <p>+229 01 54 64 20 73</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div class="info-content">
+                <h4>Heures d'ouverture</h4>
+                <p>Lun - Ven: 9h - 18h | Sam: 10h - 16h</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <h3>Envoyez-nous un Message</h3>
+            <p>
+              Remplissez le formulaire ci-dessous et nous vous répondrons asap.
+            </p>
+
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Nom complet <span>*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    class="form-control"
+                    placeholder="Votre nom"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email">Adresse email <span>*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="votre@email.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Sujet <span>*</span></label>
+                <select id="subject" class="form-control" required>
+                  <option value="">Choisir un sujet</option>
+                  <option value="general">Question générale</option>
+                  <option value="account">Problème de compte</option>
+                  <option value="borrowing">Emprunt/Retour</option>
+                  <option value="technical">Problème technique</option>
+                  <option value="suggestion">Suggestion</option>
+                  <option value="partnership">Partenariat</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span>*</span></label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                  placeholder="Décrivez votre question ou problème en détail..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg form-submit">
+                <span>📤 Envoyer le Message</span>
+              </button>
+
+              <div class="whatsapp-form-section">
+                <p
+                  style="
+                    text-align: center;
+                    margin-bottom: 1rem;
+                    color: #64748b;
+                  "
+                >
+                  ou
+                </p>
+                <a
+                  href="https://wa.me/2290154642073?text=Bonjour,%20j'aurais%20une%20question%20sur%20Libra..."
+                  class="whatsapp-form-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                    />
+                  </svg>
+                  Envoyer un message WhatsApp
+                </a>
+              </div>
+            </form>
+
+            <div class="success-message" id="success-message">
+              <div class="success-icon">✓</div>
+              <h3>Message Envoyé !</h3>
+              <p>
+                Merci de nous avoir contactés. Notre équipe vous répondra sous
+                24 heures.
+              </p>
+              <button class="btn btn-primary" onclick="resetForm()">
+                Envoyer un autre message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="faq-container">
+        <div class="section-header">
+          <h2>Questions Fréquentes</h2>
+          <p>
+            Trouvez rapidement des réponses aux questions les plus courantes
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              Comment puis-je emprunter un livre ?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Pour emprunter un livre, créez d'abord un compte sur Libra,
+                recherchez le livre souhaité, puis cliquez sur le bouton
+                "Emprunter". Vous pourrez ensuite le lire en ligne ou le
+                télécharger pour une durée limitée.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Combien de temps puis-je garder un livre ?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                La durée d'emprunt standard est de 30 jours. Vous pouvez
+                renouveler votre emprunt une fois si personne n'a réservé le
+                livre. Vous recevez des rappels automatiques avant la date de
+                retour.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Comment créer un compte sur Libra ?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Cliquez sur "Inscription" en haut à droite de la page, puis
+                remplissez le formulaire avec vos informations personnelles.
+                Vous recevrons un email de confirmation pour valider votre
+                compte.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Est-ce que l'accès à Libra est gratuit ?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Oui, l'inscription et l'accès au catalogue sont entièrement
+                gratuits ! Vous pouvez emprunter jusqu'à 5 livres simultanément.
+                Des options premium avec des fonctionnalités avancées seront
+                bientôt disponibles.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Puis-je lire les livres hors ligne ?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Absolument ! Vous pouvez télécharger les livres au format PDF ou
+                EPUB pour les lire hors ligne. Certains livres peuvent avoir des
+                restrictions de téléchargement selon les accords avec les
+                éditeurs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <div class="map-container">
+        <div class="map-card">
+          <div class="map-placeholder">
+            <div class="map-placeholder-icon">📍</div>
+            <p>Notre bibliothèque numérique</p>
+            <p style="font-size: 0.9rem; opacity: 0.6; margin-top: 0.5rem">
+              Godomey, Benin
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <div class="brand-icon">📚</div>
+              <span>Libra</span>
+            </div>
+            <p class="footer-desc">
+              Votre bibliothèque numérique de confiance. Des milliers de livres,
+              une communauté passionnée, et une expérience de lecture
+              inoubliable.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link">📘</a>
+              <a href="#" class="social-link">🐦</a>
+              <a href="#" class="social-link">📸</a>
+              <a href="#" class="social-link">💼</a>
+            </div>
+          </div>
+          <div>
+            <h4 class="footer-title">Navigation</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="index.html#features">Fonctionnalités</a></li>
+              <li><a href="search.html">Livres Populaires</a></li>
+              <li><a href="index.html#testimonials">Témoignages</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-title">Compte</h4>
+            <ul class="footer-links">
+              <li><a href="register.html">S'inscrire</a></li>
+              <li><a href="login.html">Se connecter</a></li>
+              <li><a href="search.html">Rechercher</a></li>
+              <li><a href="user-dashboard.html">Mon Espace</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-title">Légal</h4>
+            <ul class="footer-links">
+              <li><a href="#">Conditions d'utilisation</a></li>
+              <li><a href="#">Politique de confidentialité</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="contact.html">Nous contacter</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Libra - Bibliothèque Numérique. Tous droits réservés.
+            Fait avec ❤️ pour les lecteurs.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/2290154642073"
+      class="whatsapp-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Contactez-nous sur WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+      // FAQ Accordion
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", function () {
+          const faqItem = this.parentElement;
+          const isActive = faqItem.classList.contains("active");
+
+          // Close all other FAQ items
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            item.classList.remove("active");
+          });
+
+          // Toggle current item
+          if (!isActive) {
+            faqItem.classList.add("active");
+          }
+        });
+      });
+
+      // Contact Form
+      const contactForm = document.getElementById("contact-form");
+      const successMessage = document.getElementById("success-message");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Get form data
+        const formData = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          subject: document.getElementById("subject").value,
+          message: document.getElementById("message").value,
+        };
+
+        // Log form data (in a real app, this would be sent to a server)
+        console.log("Form submitted:", formData);
+
+        // Show success message
+        contactForm.style.display = "none";
+        successMessage.classList.add("show");
+
+        // Add animation
+        successMessage.querySelector(".success-icon").style.animation =
+          "bounce 0.6s ease-out";
+      });
+
+      function resetForm() {
+        contactForm.reset();
+        successMessage.classList.remove("show");
+        contactForm.style.display = "block";
+      }
+
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const navbarMenu = document.getElementById("navbar-menu");
+      const navButtonsDesktop = document.getElementById("nav-buttons-desktop");
+
+      hamburger.addEventListener("click", function () {
+        this.classList.toggle("active");
+        navbarMenu.classList.toggle("active");
+        navButtonsDesktop.classList.toggle("active");
+        document.body.style.overflow = navbarMenu.classList.contains("active")
+          ? "hidden"
+          : "";
+      });
+
+      // Scroll reveal animation
+      function reveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((element) => {
+          const windowHeight = window.innerHeight;
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+          if (elementTop < windowHeight - elementVisible) {
+            element.classList.add("active");
+          }
+        });
+      }
+      window.addEventListener("scroll", reveal);
+      reveal();
+    </script>
+  </body>
+</html>

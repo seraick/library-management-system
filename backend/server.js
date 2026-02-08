@@ -9,6 +9,7 @@ const bookRoutes = require("./routes/bookRoutes");
 const borrowRoutes = require("./routes/borrowRoutes");
 const userRoutes = require("./routes/userRoutes");
 const statsRoutes = require("./routes/statsRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +25,7 @@ app.use("/api/livres", bookRoutes);
 app.use("/api/emprunts", borrowRoutes);
 app.use("/api/utilisateurs", userRoutes);
 app.use("/api/stats", statsRoutes);
+app.use("/api/paiements", paymentRoutes);
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/pages/index.html"));
@@ -51,6 +53,27 @@ app.get("/admin-dashboard.html", (req, res) => {
 
 app.get("/search.html", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/pages/search.html"));
+});
+
+app.get("/contact.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/pages/contact.html"));
+});
+
+// Pages de paiement
+app.get("/subscription.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/pages/subscription.html"));
+});
+
+app.get("/payment.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/pages/payment.html"));
+});
+
+app.get("/payment-success.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/pages/payment-success.html"));
+});
+
+app.get("/payment-cancel.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/pages/payment-cancel.html"));
 });
 
 app.use((err, req, res, next) => {

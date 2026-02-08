@@ -717,6 +717,17 @@
             </div>
 
             <div class="form-group">
+              <label for="confirmMotDePasse">Confirmer le mot de passe *</label>
+              <input
+                type="password"
+                id="confirmMotDePasse"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="form-group">
               <label for="telephone">Téléphone</label>
               <input
                 type="tel"
@@ -759,14 +770,26 @@
 
     <script src="../js/auth.js"></script>
     <script>
+      // Email validation regex
+      const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
       // Password strength indicator
       const passwordInput = document.getElementById("motDePasse");
       const strengthBar = document.getElementById("strengthBar");
+      const confirmPasswordInput = document.getElementById("confirmMotDePasse");
 
       passwordInput.addEventListener("input", function () {
         const strength = calculatePasswordStrength(this.value);
         strengthBar.className = "password-strength-bar " + strength.class;
+
+        // Check password match when typing
+        if (confirmPasswordInput.value) {
+          validatePasswordMatch();
+        }
       });
+
+      // Add validation styling to confirm password field
+      confirmPasswordInput.addEventListener("input", validatePasswordMatch);
 
       function calculatePasswordStrength(password) {
         let score = 0;
@@ -782,11 +805,86 @@
         return { class: "strength-strong" };
       }
 
+      function validateEmail(email) {
+        return EMAIL_REGEX.test(email);
+      }
+
+      function validatePasswordMatch() {
+        const password = document.getElementById("motDePasse").value;
+        const confirmPassword = confirmPasswordInput.value;
+        const confirmLabel =
+          confirmPasswordInput.parentElement.querySelector("label");
+
+        if (confirmPassword) {
+          if (password === confirmPassword) {
+            confirmPasswordInput.style.borderColor = "#10b981";
+            if (confirmLabel) confirmLabel.style.color = "#10b981";
+          } else {
+            confirmPasswordInput.style.borderColor = "#ef4444";
+            if (confirmLabel) confirmLabel.style.color = "#ef4444";
+          }
+        } else {
+          confirmPasswordInput.style.borderColor = "";
+          if (confirmLabel) confirmLabel.style.color = "";
+        }
+      }
+
+      function validateForm() {
+        const email = document.getElementById("email").value;
+        const motDePasse = document.getElementById("motDePasse").value;
+        const confirmMotDePasse =
+          document.getElementById("confirmMotDePasse").value;
+        const terms = document.getElementById("terms").checked;
+
+        // Email validation
+        if (!validateEmail(email)) {
+          afficherMessage(
+            "❌ Veuillez entrer une adresse email valide",
+            "danger",
+          );
+          return false;
+        }
+
+        // Password match validation
+        if (motDePasse !== confirmMotDePasse) {
+          afficherMessage(
+            "❌ Les mots de passe ne correspondent pas",
+            "danger",
+          );
+          return false;
+        }
+
+        // Password minimum length validation
+        if (motDePasse.length < 6) {
+          afficherMessage(
+            "❌ Le mot de passe doit contenir au moins 6 caractères",
+            "danger",
+          );
+          return false;
+        }
+
+        // Terms validation
+        if (!terms) {
+          afficherMessage(
+            "❌ Vous devez accepter les conditions d'utilisation",
+            "danger",
+          );
+          return false;
+        }
+
+        return true;
+      }
+
       // Form submission
       document
         .getElementById("registerForm")
         .addEventListener("submit", async (e) => {
           e.preventDefault();
+
+          // Validate form before submission
+          if (!validateForm()) {
+            return;
+          }
 
           const prenom = document.getElementById("prenom").value;
           const nom = document.getElementById("nom").value;

@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .payment-page {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+      }
+      .payment-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .payment-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+      .payment-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .payment-header h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+      .payment-header p {
+        color: #64748b;
+      }
+      .order-summary {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .order-summary h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 1rem;
+      }
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .order-item:last-child {
+        border-bottom: none;
+      }
+      .order-item .label {
+        color: #64748b;
+      }
+      .order-item .value {
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .order-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+        border-top: 2px solid #6366f1;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .payment-methods {
+        margin-bottom: 2rem;
+      }
+      .payment-methods h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 1rem;
+      }
+      .method-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .method-tab {
+        flex: 1;
+        padding: 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        background: white;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .method-tab:hover {
+        border-color: #6366f1;
+      }
+      .method-tab.active {
+        border-color: #6366f1;
+        background: rgba(99, 102, 241, 0.05);
+      }
+      .method-tab .icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .method-tab .name {
+        font-weight: 600;
+        color: #1e293b;
+      }
+      .method-content {
+        display: none;
+      }
+      .method-content.active {
+        display: block;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      }
+      .mobile-money-info {
+        background: #dbeafe;
+        border: 1px solid #3b82f6;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .mobile-money-info .icon {
+        font-size: 1.25rem;
+      }
+      .mobile-money-info p {
+        color: #1e40af;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .submit-payment {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .submit-payment:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+      .submit-payment:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .secure-badge {
+        text-align: center;
+        margin-top: 1rem;
+        color: #64748b;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .loading-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+      .loading-overlay.active {
+        display: flex;
+      }
+      .loading-content {
+        text-align: center;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #e2e8f0;
+        border-top-color: #6366f1;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (max-width: 768px) {
+        .payment-container {
+          padding: 0 1rem;
+        }
+        .payment-card {
+          padding: 1.5rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .method-tabs {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body class="payment-page">
+    <nav class="user-nav">
+      <div class="container">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-icon">📚</div>
+          <span>Libra</span>
+        </a>
+        <div class="user-info">
+          <a
+            href="subscription.html"
+            class="btn btn-secondary"
+            style="padding: 0.6rem 1.25rem"
+          >
+            ← Retour
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="payment-container">
+      <div class="payment-card">
+        <div class="payment-header">
+          <h1>💳 Finaliser Votre Paiement</h1>
+          <p>Choisissez votre méthode de paiement préférée</p>
+        </div>
+
+        <div class="order-summary" id="order-summary">
+          <h3>📋 Récapitulatif de la commande</h3>
+          <div class="order-item">
+            <span class="label">Plan d'abonnement</span>
+            <span class="value" id="plan-name">Chargement...</span>
+          </div>
+          <div class="order-item">
+            <span class="label">Durée</span>
+            <span class="value" id="plan-duration">-</span>
+          </div>
+          <div class="order-total">
+            <span>Total à payer</span>
+            <span id="plan-price">-</span>
+          </div>
+        </div>
+
+        <div class="payment-methods">
+          <h3>Mode de paiement</h3>
+          <div class="method-tabs">
+            <button
+              class="method-tab active"
+              data-method="mobile"
+              onclick="selectMethod('mobile')"
+            >
+              <div class="icon">📱</div>
+              <div class="name">Mobile Money</div>
+            </button>
+            <button
+              class="method-tab"
+              data-method="card"
+              onclick="selectMethod('card')"
+            >
+              <div class="icon">💳</div>
+              <div class="name">Carte Bancaire</div>
+            </button>
+          </div>
+
+          <!-- Mobile Money Form -->
+          <div class="method-content active" id="mobile-form">
+            <div class="mobile-money-info">
+              <span class="icon">ℹ️</span>
+              <p>
+                Vous allez recevoir une demande de paiement sur votre téléphone.
+                Validez-la pour finaliser l'achat.
+              </p>
+            </div>
+            <form id="mobile-form-element">
+              <div class="form-group">
+                <label>Numéro de Téléphone</label>
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  placeholder="+229 XX XX XX XX"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Opérateur</label>
+                <select
+                  id="mobileProvider"
+                  required
+                  title="Sélectionnez votre opérateur Mobile Money"
+                >
+                  <option value="">Choisir un opérateur</option>
+                  <option value="mtn">MTN Mobile Money</option>
+                  <option value="moov">Moov Money</option>
+                  <option value="wave">Wave</option>
+                  <option value="orange">Orange Money</option>
+                </select>
+              </div>
+              <button type="submit" class="submit-payment" id="mobile-submit">
+                Payer avec Mobile Money
+              </button>
+            </form>
+          </div>
+
+          <!-- Card Form -->
+          <div class="method-content" id="card-form">
+            <form id="card-form-element">
+              <div class="form-group">
+                <label>Numéro de Carte</label>
+                <input
+                  type="text"
+                  id="cardNumber"
+                  placeholder="1234 5678 9012 3456"
+                  maxlength="19"
+                  required
+                />
+                <div
+                  class="card-icons"
+                  style="display: flex; gap: 0.5rem; margin-top: 0.5rem"
+                >
+                  <span
+                    class="card-icon"
+                    style="
+                      padding: 0.35rem 0.75rem;
+                      background: #f1f5f9;
+                      border-radius: 6px;
+                      font-size: 0.8rem;
+                    "
+                    >VISA</span
+                  >
+                  <span
+                    class="card-icon"
+                    style="
+                      padding: 0.35rem 0.75rem;
+                      background: #f1f5f9;
+                      border-radius: 6px;
+                      font-size: 0.8rem;
+                    "
+                    >Mastercard</span
+                  >
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Date d'Expiration</label>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 0.5rem;
+                    "
+                  >
+                    <input
+                      type="text"
+                      id="expiryMonth"
+                      placeholder="MM"
+                      maxlength="2"
+                      required
+                    />
+                    <input
+                      type="text"
+                      id="expiryYear"
+                      placeholder="AA"
+                      maxlength="2"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input
+                    type="text"
+                    id="cardCvv"
+                    placeholder="123"
+                    maxlength="4"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="submit-payment" id="card-submit">
+                Payer par Carte
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="secure-badge">🔒 Paiement sécurisé par Flutterwave</div>
+      </div>
+    </div>
+
+    <div class="loading-overlay" id="loading">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>Traitement en cours...</p>
+      </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+      const API_URL = "http://localhost:3000/api";
+      let currentPlan = null;
+
+      verifierAuth();
+      loadPlan();
+
+      function selectMethod(method) {
+        document
+          .querySelectorAll(".method-tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".method-content")
+          .forEach((c) => c.classList.remove("active"));
+
+        document
+          .querySelector(`[data-method="${method}"]`)
+          .classList.add("active");
+        document.getElementById(method + "-form").classList.add("active");
+      }
+
+      async function loadPlan() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const planId = urlParams.get("planId");
+
+        if (!planId) {
+          window.location.href = "subscription.html";
+          return;
+        }
+
+        try {
+          const response = await fetch(API_URL + "/paiements/plans");
+          const data = await response.json();
+          currentPlan = data.plans.find((p) => p.plan_id == planId);
+
+          if (!currentPlan) {
+            window.location.href = "subscription.html";
+            return;
+          }
+
+          document.getElementById("plan-name").textContent = currentPlan.name;
+          document.getElementById("plan-duration").textContent =
+            currentPlan.duration_days === 365
+              ? "1 an"
+              : currentPlan.duration_days + " jours";
+          document.getElementById("plan-price").textContent =
+            (currentPlan.currency === "XOF" ? "" : currentPlan.currency) +
+            " " +
+            parseInt(currentPlan.price).toLocaleString();
+        } catch (error) {
+          console.error("Erreur:", error);
+          window.location.href = "subscription.html";
+        }
+      }
+
+      // Formatage du numéro de carte
+      document
+        .getElementById("cardNumber")
+        .addEventListener("input", function (e) {
+          let value = e.target.value.replace(/\s/g, "").replace(/\D/g, "");
+          value = value.match(/.{1,4}/g)?.join(" ") || value;
+          e.target.value = value;
+        });
+
+      // Formulaire Mobile Money
+      document
+        .getElementById("mobile-form-element")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const phoneNumber = document.getElementById("phoneNumber").value;
+          const provider = document.getElementById("mobileProvider").value;
+
+          if (!provider) {
+            alert("Veuillez sélectionner votre opérateur");
+            return;
+          }
+
+          showLoading();
+
+          try {
+            const response = await fetch(API_URL + "/paiements/mobile-money", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "user-id": localStorage.getItem("userId"),
+              },
+              body: JSON.stringify({
+                planId: currentPlan.plan_id,
+                phoneNumber,
+                provider,
+              }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              hideLoading();
+              alert("❌ " + (data.message || "Erreur lors du paiement"));
+              return;
+            }
+
+            alert("✅ " + data.note);
+            window.location.href =
+              "payment-success.html?paymentId=" + data.paymentId;
+          } catch (error) {
+            hideLoading();
+            alert("❌ Erreur: " + error.message);
+          }
+        });
+
+      // Formulaire Carte
+      document
+        .getElementById("card-form-element")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const cardNumber = document
+            .getElementById("cardNumber")
+            .value.replace(/\s/g, "");
+          const expiryMonth = document.getElementById("expiryMonth").value;
+          const expiryYear = document.getElementById("expiryYear").value;
+          const cvv = document.getElementById("cardCvv").value;
+
+          showLoading();
+
+          try {
+            const response = await fetch(API_URL + "/paiements/card", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "user-id": localStorage.getItem("userId"),
+              },
+              body: JSON.stringify({
+                planId: currentPlan.plan_id,
+                cardNumber,
+                expiryMonth,
+                expiryYear,
+                cvv,
+              }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              hideLoading();
+              alert("❌ " + (data.message || "Erreur lors du paiement"));
+              return;
+            }
+
+            window.location.href =
+              "payment-success.html?paymentId=" + data.paymentId;
+          } catch (error) {
+            hideLoading();
+            alert("❌ Erreur: " + error.message);
+          }
+        });
+
+      function showLoading() {
+        document.getElementById("loading").classList.add("active");
+      }
+
+      function hideLoading() {
+        document.getElementById("loading").classList.remove("active");
+      }
+    </script>
+  </body>
+</html>

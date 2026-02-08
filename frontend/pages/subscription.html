@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abonnement - Libra</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .subscription-page {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+      }
+      .subscription-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 1rem;
+      }
+      .subscription-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 1rem;
+      }
+      .subscription-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .plans-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+      .plan-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+      .plan-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+      .plan-card.recommended {
+        border-color: #6366f1;
+      }
+      .plan-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .plan-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .plan-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      .plan-description {
+        color: #64748b;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .plan-price {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 12px;
+      }
+      .plan-price .amount {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #6366f1;
+      }
+      .plan-price .currency {
+        font-size: 1rem;
+        color: #64748b;
+      }
+      .plan-price .period {
+        font-size: 0.9rem;
+        color: #64748b;
+      }
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 2rem 0;
+      }
+      .plan-features li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: #475569;
+      }
+      .plan-features li:last-child {
+        border-bottom: none;
+      }
+      .plan-features li::before {
+        content: "✓";
+        color: #10b981;
+        font-weight: bold;
+      }
+      .plan-button {
+        width: 100%;
+        padding: 1rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .plan-button.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .plan-button.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+      .plan-button.secondary {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .plan-button.secondary:hover {
+        background: #e2e8f0;
+      }
+      .trial-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .trial-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .trial-header h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+      }
+      .trial-header p {
+        color: #64748b;
+      }
+      .trial-card-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #374151;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+      }
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+      .card-icons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+      .card-icon {
+        padding: 0.35rem 0.75rem;
+        background: #f1f5f9;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        color: #64748b;
+      }
+      .trial-info {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .trial-info .icon {
+        font-size: 1.25rem;
+      }
+      .trial-info p {
+        color: #92400e;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .submit-trial {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .submit-trial:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+      }
+      .already-subscribed {
+        background: #d1fae5;
+        border: 1px solid #10b981;
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .already-subscribed h3 {
+        color: #059669;
+        margin-bottom: 0.5rem;
+      }
+      .already-subscribed p {
+        color: #047857;
+      }
+      .already-subscribed .btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.75rem 1.5rem;
+        background: #059669;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .subscription-header h1 {
+          font-size: 2rem;
+        }
+        .plans-container {
+          padding: 0 1rem;
+        }
+        .trial-card-form {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="subscription-page">
+    <nav class="user-nav">
+      <div class="container">
+        <a href="index.html" class="navbar-brand">
+          <div class="brand-icon">📚</div>
+          <span>Libra</span>
+        </a>
+        <div class="user-info" id="user-info">
+          <span class="user-name" id="userName"></span>
+          <button
+            class="btn btn-secondary"
+            onclick="deconnexion()"
+            style="padding: 0.6rem 1.25rem"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="subscription-header">
+      <h1>💎 Choisir Votre Abonnement</h1>
+      <p>
+        Profitez d'un accès illimité à notre bibliothèque numérique. Choisissez
+        le plan qui vous convient le mieux.
+      </p>
+    </div>
+
+    <div class="plans-container">
+      <div id="subscription-status"></div>
+
+      <div class="plans-grid" id="plans-grid">
+        <!-- Plans will be loaded dynamically -->
+      </div>
+
+      <div class="trial-section">
+        <div class="trial-header">
+          <h2>🎁 Essai Gratuit de 7 Jours</h2>
+          <p>
+            Enregistrez votre carte bancaire pour bénéficier d'un essai gratuit
+            sans engagement
+          </p>
+        </div>
+
+        <div class="trial-info">
+          <span class="icon">ℹ️</span>
+          <p>
+            <strong>Information:</strong> Votre carte ne sera pas débitées
+            pendant l'essai gratuit. À la fin de l'essai, vous devrez choisir un
+            plan payant si vous souhaitez continuer.
+          </p>
+        </div>
+
+        <form id="trial-form">
+          <div class="trial-card-form">
+            <div class="form-group">
+              <label>Numéro de Carte</label>
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+              />
+              <div class="card-icons">
+                <span class="card-icon">VISA</span>
+                <span class="card-icon">Mastercard</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Date d'Expiration</label>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 0.5rem;
+                "
+              >
+                <input
+                  type="text"
+                  id="expiryMonth"
+                  placeholder="MM"
+                  maxlength="2"
+                  required
+                />
+                <input
+                  type="text"
+                  id="expiryYear"
+                  placeholder="AA"
+                  maxlength="2"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input
+                type="text"
+                id="cvv"
+                placeholder="123"
+                maxlength="4"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Opérateur Mobile Money</label>
+              <select id="mobileProvider">
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="moov">Moov Money</option>
+                <option value="wave">Wave</option>
+                <option value="orange">Orange Money</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="submit-trial">
+            🎁 Activer Mon Essai Gratuit
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+      const API_URL = "http://localhost:3000/api";
+
+      verifierAuth();
+      document.getElementById("userName").textContent =
+        localStorage.getItem("userName");
+      loadPlans();
+      checkSubscription();
+
+      async function checkSubscription() {
+        try {
+          const response = await fetch(API_URL + "/paiements/subscription", {
+            headers: { "user-id": localStorage.getItem("userId") },
+          });
+          const data = await response.json();
+
+          const statusDiv = document.getElementById("subscription-status");
+
+          if (data.hasSubscription) {
+            const endDate = new Date(
+              data.subscription.end_date,
+            ).toLocaleDateString("fr-FR");
+            statusDiv.innerHTML = `
+              <div class="already-subscribed">
+                <h3>✅ Vous êtes abonné!</h3>
+                <p>Votre abonnement <strong>${data.subscription.plan_name || data.subscription.name}</strong> est actif jusqu'au ${endDate}</p>
+                <p>Jours restants: <strong>${data.daysRemaining}</strong></p>
+                ${data.isTrial ? "<p><em>(Essai gratuit)</em></p>" : ""}
+                <a href="user-dashboard.html" class="btn">Aller à mon espace</a>
+              </div>
+            `;
+            document.querySelector(".trial-section").style.display = "none";
+          }
+        } catch (error) {
+          console.error("Erreur:", error);
+        }
+      }
+
+      async function loadPlans() {
+        try {
+          const response = await fetch(API_URL + "/paiements/plans");
+          const data = await response.json();
+
+          const grid = document.getElementById("plans-grid");
+          grid.innerHTML = data.plans
+            .map((plan, index) => {
+              const isRecommended = index === 1;
+              const features = plan.features ? plan.features.split("|") : [];
+
+              return `
+              <div class="plan-card ${isRecommended ? "recommended" : ""}">
+                ${isRecommended ? '<span class="plan-badge">⭐ Populaire</span>' : ""}
+                <div class="plan-icon">${index === 0 ? "📅" : "🎉"}</div>
+                <h3 class="plan-name">${plan.name}</h3>
+                <p class="plan-description">${plan.description || (index === 0 ? "Parfait pour les lecteurs occasionnels" : "Le meilleur rapport qualité-prix")}</p>
+                <div class="plan-price">
+                  <span class="currency">${plan.currency === "XOF" ? "FCFA" : plan.currency}</span>
+                  <span class="amount">${parseInt(plan.price).toLocaleString()}</span>
+                  <span class="period">/${plan.duration_days === 365 ? "an" : "mois"}</span>
+                </div>
+                <ul class="plan-features">
+                  ${features.map((f) => `<li>${f}</li>`).join("")}
+                </ul>
+                <button class="plan-button ${isRecommended ? "primary" : "secondary"}" onclick="selectPlan(${plan.plan_id})">
+                  ${index === 0 ? "Choisir Mensuel" : "Choisir Annuel"}
+                </button>
+              </div>
+            `;
+            })
+            .join("");
+        } catch (error) {
+          console.error("Erreur chargement plans:", error);
+        }
+      }
+
+      function selectPlan(planId) {
+        window.location.href = `payment.html?planId=${planId}`;
+      }
+
+      document
+        .getElementById("trial-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const cardNumber = document
+            .getElementById("cardNumber")
+            .value.replace(/\s/g, "");
+          const expiryMonth = document.getElementById("expiryMonth").value;
+          const expiryYear = document.getElementById("expiryYear").value;
+          const cvv = document.getElementById("cvv").value;
+
+          try {
+            const response = await fetch(API_URL + "/paiements/free-trial", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "user-id": localStorage.getItem("userId"),
+              },
+              body: JSON.stringify({
+                cardNumber,
+                expiryMonth,
+                expiryYear,
+                cvv,
+              }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              alert("❌ " + (data.message || "Erreur lors de l'activation"));
+              return;
+            }
+
+            alert("🎉 " + data.message);
+            window.location.href = "payment-success.html?type= trial";
+          } catch (error) {
+            alert("❌ Erreur: " + error.message);
+          }
+        });
+
+      // Formatage du numéro de carte
+      document
+        .getElementById("cardNumber")
+        .addEventListener("input", function (e) {
+          let value = e.target.value.replace(/\s/g, "").replace(/\D/g, "");
+          value = value.match(/.{1,4}/g)?.join(" ") || value;
+          e.target.value = value;
+        });
+    </script>
+  </body>
+</html>

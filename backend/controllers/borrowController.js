@@ -5,6 +5,41 @@ exports.creerDemandeEmprunt = async (req, res) => {
     const { livreId } = req.body;
     const userId = req.user.user_id;
 
+    // Vérifier si l'utilisateur a un abonnement actif (sauf admin)
+    if (req.user.role !== "admin") {
+      const [subscriptions] = await db.query(
+        `SELECT s.*, sp.name as plan_name 
+         FROM subscriptions s 
+         JOIN subscription_plans sp ON s.plan_id = sp.plan_id 
+         WHERE s.user_id = ? 
+         AND s.status IN ('active', 'trial') 
+         AND s.end_date >= CURDATE() 
+         ORDER BY s.subscription_id DESC LIMIT 1`,
+        [userId],
+      );
+
+      if (subscriptions.length === 0) {
+        const [settings] = await db.query(
+          "SELECT setting_value FROM settings WHERE setting_key = 'subscription_required'",
+        );
+        const abonnementRequis = settings[0]?.setting_value === "true";
+
+        if (abonnementRequis) {
+          return res.status(403).json({
+            message: "Abonnement requis",
+            error:
+              "Vous devez avoir un abonnement actif pour emprunter des livres",
+            code: "SUBSCRIPTION_REQUIRED",
+            besoinAbonnement: true,
+            urlAbonnement: "/subscription.html",
+          });
+        }
+      } else {
+        // Stocker l'abonnement dans la requête pour usage ultérieur
+        req.user.subscription = subscriptions[0];
+      }
+    }
+
     const [livre] = await db.query(
       "SELECT available_copies FROM books WHERE book_id = ?",
       [livreId],
@@ -28,11 +63,9 @@ exports.creerDemandeEmprunt = async (req, res) => {
     );
 
     if (empruntsActifs[0].count >= parseInt(maxEmprunts[0].setting_value)) {
-      return res
-        .status(400)
-        .json({
-          message: "Vous avez atteint le nombre maximum d'emprunts autorisés",
-        });
+      return res.status(400).json({
+        message: "Vous avez atteint le nombre maximum d'emprunts autorisés",
+      });
     }
 
     const [dejaEmprunte] = await db.query(
@@ -60,19 +93,15 @@ exports.creerDemandeEmprunt = async (req, res) => {
       [userId, exemplaire[0].copy_id, livreId],
     );
 
-    res
-      .status(201)
-      .json({
-        message: "Demande d'emprunt créée avec succès",
-        empruntId: resultat.insertId,
-      });
+    res.status(201).json({
+      message: "Demande d'emprunt créée avec succès",
+      empruntId: resultat.insertId,
+    });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        message: "Erreur lors de la création de la demande",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Erreur lors de la création de la demande",
+      error: error.message,
+    });
   }
 };
 
@@ -279,12 +308,10 @@ exports.prolongerEmprunt = async (req, res) => {
 
     res.json({ message: "Emprunt prolongé avec succès" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        message: "Erreur lors de la prolongation",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Erreur lors de la prolongation",
+      error: error.message,
+    });
   }
 };
 
@@ -303,12 +330,10 @@ exports.creerReservation = async (req, res) => {
     }
 
     if (livre[0].available_copies > 0) {
-      return res
-        .status(400)
-        .json({
-          message:
-            "Ce livre est disponible, vous pouvez faire une demande d'emprunt directement",
-        });
+      return res.status(400).json({
+        message:
+          "Ce livre est disponible, vous pouvez faire une demande d'emprunt directement",
+      });
     }
 
     const [existante] = await db.query(
@@ -317,11 +342,9 @@ exports.creerReservation = async (req, res) => {
     );
 
     if (existante.length > 0) {
-      return res
-        .status(400)
-        .json({
-          message: "Vous avez déjà une réservation active pour ce livre",
-        });
+      return res.status(400).json({
+        message: "Vous avez déjà une réservation active pour ce livre",
+      });
     }
 
     const [dureeExpiration] = await db.query(
@@ -336,12 +359,10 @@ exports.creerReservation = async (req, res) => {
 
     res.status(201).json({ message: "Réservation créée avec succès" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        message: "Erreur lors de la création de la réservation",
-        error: error.message,
-      });
+    res.status(500).json({
+      message: "Erreur lors de la création de la réservation",
+      error: error.message,
+    });
   }
 };
 
